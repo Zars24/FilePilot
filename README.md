@@ -14,6 +14,24 @@ Most operations run entirely in your browser. Files are read with the File API, 
 
 The application is a single home workspace with a searchable catalog of 69 tools grouped into six categories. Each tool has its own page with the same shell: file input, optional settings, a run action, per-file progress and a result panel. The registry in `src/features/registry.ts` is the single source of truth for tool metadata, and the UI is available in English and Indonesian with light and dark themes.
 
+## Screenshots
+
+Home workspace, light theme:
+
+![FilePilot home workspace in light theme](public/screenshots/filepilot-desktop-light.png)
+
+Home workspace, dark theme:
+
+![FilePilot home workspace in dark theme](public/screenshots/filepilot-desktop-dark.png)
+
+Mobile layout:
+
+![FilePilot home workspace on a mobile viewport](public/screenshots/filepilot-mobile.png)
+
+Tool page (QR Code Generator):
+
+![FilePilot tool detail page for the QR Code Generator](public/screenshots/filepilot-tool-detail.png)
+
 ## Key capabilities
 
 ### PDF
