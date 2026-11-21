@@ -12,10 +12,17 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
 
 # next.js
 /.next/
 /out/
+
+# generated: vendored PDF.js worker + assets (regenerate via `npm run pdfjs:assets`)
+/public/pdfjs/
 
 # production
 /build
@@ -33,9 +40,22 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local tool config (may contain credentials)
+opencode.json
+opencode.jsonc
+
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local OpenCode skills
+.opencode/
+
+# internal audit notes, debug captures and old screenshots (not published)
+/docs/
+
+# agent instructions / AI working notes (not published)
+AGENTS.md

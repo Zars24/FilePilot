@@ -1,0 +1,23 @@
+# Security headers for static hosts that read `_headers` (Netlify, Cloudflare Pages).
+# `output: "export"` cannot use next.config `headers()`, so this file is the only
+# place headers exist. Vercel: port these to `vercel.json` `headers` instead.
+#
+# CSP notes: Next emits small inline bootstrap scripts and the theme script in
+# layout.tsx is inline by design, so `'unsafe-inline'` is required for scripts.
+# `worker-src blob:` is what keeps PDF.js rendering alive; dropping it breaks
+# every PDF tool in production only (blueprint §7.3).
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+# Hashed build assets are immutable; the worker is versioned by filename.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pdfjs/*
+  Cache-Control: public, max-age=31536000, immutable
