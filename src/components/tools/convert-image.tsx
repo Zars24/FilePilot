@@ -64,7 +64,7 @@ export function ConvertImageTool({ tool }: { tool: ToolMeta }) {
               <select
                 value={targetFormat}
                 onChange={(e) => setTargetFormat(e.target.value as typeof targetFormat)}
-                className="rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                className="min-h-11 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink sm:min-h-9"
               >
                 {FORMAT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>{opt.label}</option>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { cx } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { convertCase, type CaseMode } from "@/features/text/case";
 import { LoadTextButton, OutputArea, TextArea, TextWorkbench } from "@/components/tools/text-workbench";
 import type { ToolMeta } from "@/features/registry";
@@ -45,7 +46,7 @@ export function CaseConverterTool({ tool }: { tool: ToolMeta }) {
         <LoadTextButton onText={setText} />
       </div>
 
-      <div role="group" aria-label="Case style" className="flex flex-wrap gap-1.5">
+      <div role="group" aria-label={translateLabel(dict, "Case style")} className="flex flex-wrap gap-1.5">
         {MODES.map((item) => (
           <button
             key={item.value}
@@ -53,23 +54,25 @@ export function CaseConverterTool({ tool }: { tool: ToolMeta }) {
             aria-pressed={mode === item.value}
             onClick={() => setMode(item.value)}
             className={cx(
-              "rounded-[2px] border px-2.5 py-1.5 text-sm transition-colors duration-[120ms]",
+              "min-h-11 rounded-xs border px-2.5 py-1.5 text-sm transition-colors duration-[var(--duration-fast)] sm:min-h-8",
               mode === item.value
                 ? "border-accent-text/60 bg-rule/30 text-ink"
                 : "border-rule bg-surface text-muted hover:border-ink/40 hover:text-ink",
             )}
             title={item.sample}
           >
-            {item.label}
+            {translateLabel(dict, item.label)}
           </button>
         ))}
       </div>
 
       <OutputArea label="Converted" value={converted} filename="converted.txt" rows={8} />
 
-      <p className="text-xs text-muted">
-        camelCase, PascalCase, snake_case and kebab-case also split existing camelCase and snake_case
-        words before joining them.
+      <p className="text-xs leading-relaxed text-muted">
+        {translateLabel(
+          dict,
+          "camelCase, PascalCase, snake_case and kebab-case also split existing camelCase and snake_case words before joining them.",
+        )}
       </p>
     </TextWorkbench>
   );

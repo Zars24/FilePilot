@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { countText } from "@/features/text/count";
 import {
   ErrorNote,
@@ -27,14 +28,14 @@ export function WordCounterTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Word limit (optional)</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Word limit (optional)")}</span>
           <input
             type="number"
             min={1}
             value={limit}
             onChange={(e) => setLimit(e.target.value)}
             placeholder="e.g. 500"
-            className="w-32 rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-32 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
         <LoadTextButton onText={setText} />
@@ -52,8 +53,10 @@ export function WordCounterTool({ tool }: { tool: ToolMeta }) {
 
       {overLimit && (
         <ErrorNote>
-          {stats.words.toLocaleString("en-US")} words — {Math.round(((stats.words - limitValue) / limitValue) * 100)}%
-          over your {limitValue.toLocaleString("en-US")}-word limit.
+          {stats.words.toLocaleString("en-US")} {translateLabel(dict, "words")} -{" "}
+          {Math.round(((stats.words - limitValue) / limitValue) * 100)}%{" "}
+          {translateLabel(dict, "over your")} {limitValue.toLocaleString("en-US")}{" "}
+          {translateLabel(dict, "word limit.")}
         </ErrorNote>
       )}
 
@@ -77,7 +80,7 @@ export function WordCounterTool({ tool }: { tool: ToolMeta }) {
             aria-valuemin={0}
             aria-valuemax={limitValue || 1}
             aria-valuenow={Math.min(stats.words, limitValue || 1)}
-            aria-label="Word limit usage"
+            aria-label={translateLabel(dict, "Word limit usage")}
             className="h-1.5 overflow-hidden rounded-full bg-rule"
           >
             <div

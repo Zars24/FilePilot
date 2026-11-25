@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { findReplace } from "@/features/text/lines";
 import { Checkbox } from "@/components/tools/controls";
 import {
@@ -42,21 +43,21 @@ export function FindReplaceTool({ tool }: { tool: ToolMeta }) {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Find</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Find")}</span>
           <input
             value={find}
             onChange={(e) => setFind(e.target.value)}
             placeholder={regex ? "\\bw{3}\\b" : "text to find"}
-            className="rounded-[2px] border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink placeholder:text-muted"
+            className="rounded-xs border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink placeholder:text-muted"
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Replace with</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Replace with")}</span>
           <input
             value={replacement}
             onChange={(e) => setReplacement(e.target.value)}
             placeholder={regex ? "use $1 for groups" : "leave empty to delete"}
-            className="rounded-[2px] border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink placeholder:text-muted"
+            className="rounded-xs border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink placeholder:text-muted"
           />
         </label>
       </div>
@@ -71,7 +72,7 @@ export function FindReplaceTool({ tool }: { tool: ToolMeta }) {
       {result.error ? (
         <ErrorNote>{result.error}</ErrorNote>
       ) : (
-        <p className="font-mono text-[11px] text-muted">
+        <p className="font-mono text-meta text-muted">
           {result.count.toLocaleString("en-US")} replacement{result.count === 1 ? "" : "s"}
         </p>
       )}

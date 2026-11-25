@@ -8,6 +8,7 @@ import { LIMITS } from "@/lib/files/validate";
 import { watermarkPDF } from "@/features/pdf/edit";
 import { hexToRgb } from "@/lib/color";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -26,7 +27,7 @@ export function WatermarkPDFTool({ tool }: { tool: ToolMeta }) {
       signal: AbortSignal,
     ): Promise<ToolResult[]> => {
       const file = files[0];
-      if (!text.trim()) throw new Error("Enter watermark text.");
+      if (!text.trim()) throw new Error(translateLabel(dict, "Enter watermark text."));
       onProgress(file.name, 15);
 
       const buf = await file.arrayBuffer();
@@ -48,7 +49,7 @@ export function WatermarkPDFTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [text, opacity, fontSize, angle, color],
+    [text, opacity, fontSize, angle, color, dict],
   );
 
   return (

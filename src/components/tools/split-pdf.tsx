@@ -7,6 +7,7 @@ import { splitPDF } from "@/features/pdf/write";
 import { getPageCount } from "@/features/pdf/render";
 import { parsePageRanges } from "@/features/pdf/lib/ranges";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { Field } from "@/components/ui/primitives";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
@@ -32,7 +33,7 @@ export function SplitPDFTool({ tool }: { tool: ToolMeta }) {
         : [{ start: 1, end: pages }];
 
       if (ranges.length === 0) {
-        throw new Error("No valid page ranges specified.");
+        throw new Error(translateLabel(dict, "No valid page ranges specified."));
       }
 
       const results = await splitPDF(buf, ranges);
@@ -44,7 +45,7 @@ export function SplitPDFTool({ tool }: { tool: ToolMeta }) {
         mime: "application/pdf",
       }));
     },
-    [rangeInput],
+    [rangeInput, dict],
   );
 
   return (

@@ -92,7 +92,7 @@ export function UnitConverterTool({ tool }: { tool: ToolMeta }) {
       </div>
 
       <Panel className="flex flex-col gap-1 p-4">
-        <span className="font-mono text-[11px] text-muted">{copy.result}</span>
+        <span className="font-mono text-meta text-muted">{copy.result}</span>
         <span className="break-all font-mono text-2xl text-ink tabular-nums">
           {Number.isFinite(converted) ? formatNumber(converted, 8) : "—"}
         </span>

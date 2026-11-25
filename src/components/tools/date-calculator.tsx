@@ -93,21 +93,21 @@ export function DateCalculatorTool({ tool }: { tool: ToolMeta }) {
         </div>
       )}
 
-      {start !== "" && !startYmd && <p className="text-sm text-danger">{copy.invalid}</p>}
+      {start !== "" && !startYmd && <p className="text-sm text-danger-text">{copy.invalid}</p>}
 
       {added && (
         <Panel className="flex flex-col gap-1 p-4">
-          <span className="font-mono text-[11px] text-muted">{copy.result}</span>
+          <span className="font-mono text-meta text-muted">{copy.result}</span>
           <span className="font-display text-lg font-semibold text-ink">{formatDate(added, locale)}</span>
           <span className="font-mono text-xs text-muted">{`${added.y}-${String(added.m).padStart(2, "0")}-${String(added.d).padStart(2, "0")}`}</span>
         </Panel>
       )}
 
-      {reversed && <p className="text-sm text-danger">{copy.reversed}</p>}
+      {reversed && <p className="text-sm text-danger-text">{copy.reversed}</p>}
 
       {diff && (
         <>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-rule bg-rule sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xs border border-rule bg-rule sm:grid-cols-4">
             {[
               { label: copy.years, value: diff.years },
               { label: copy.months, value: diff.months },
@@ -115,7 +115,7 @@ export function DateCalculatorTool({ tool }: { tool: ToolMeta }) {
               { label: copy.totalDays, value: diff.totalDays },
             ].map((item) => (
               <div key={item.label} className="flex flex-col gap-0.5 bg-surface px-3 py-2">
-                <span className="font-mono text-[11px] text-muted">{item.label}</span>
+                <span className="font-mono text-meta text-muted">{item.label}</span>
                 <span className="font-mono text-lg text-ink tabular-nums">{item.value}</span>
               </div>
             ))}

@@ -87,7 +87,7 @@ export function Base64ToImageTool({ tool }: { tool: ToolMeta }) {
           rows={6}
           spellCheck={false}
           placeholder="data:image/png;base64,iVBORw0KGgo…"
-          className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-muted focus:border-accent-text"
+          className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-muted focus:border-accent-text"
         />
       </label>
 
@@ -95,7 +95,7 @@ export function Base64ToImageTool({ tool }: { tool: ToolMeta }) {
         <Button tone="primary" className="min-h-11" onClick={decode} disabled={busy || !input.trim()}>
           {busy ? dict.states.loading : dict.v2.decode}
         </Button>
-        <label className="inline-flex min-h-11 cursor-pointer items-center rounded-[2px] border border-rule bg-surface px-3 text-sm text-ink hover:border-ink/40">
+        <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xs border border-rule bg-surface px-3 text-sm text-ink hover:border-ink/40">
           {dict.v2.loadFromFile}
           <input
             type="file"
@@ -115,7 +115,7 @@ export function Base64ToImageTool({ tool }: { tool: ToolMeta }) {
 
       {error && (
         <Panel className="border-l-2 border-l-danger p-4">
-          <p role="alert" className="text-sm text-danger">{error}</p>
+          <p role="alert" className="text-sm text-danger-text">{error}</p>
         </Panel>
       )}
 
@@ -126,12 +126,12 @@ export function Base64ToImageTool({ tool }: { tool: ToolMeta }) {
             {results.map((r, i) => (
               <li key={r.name}>
                 <Panel className="flex flex-col gap-2 p-3">
-                  <div className="overflow-hidden rounded-[2px] border border-rule bg-canvas">
+                  <div className="overflow-hidden rounded-xs border border-rule bg-canvas">
                     {/* eslint-disable-next-line @next/next/no-img-element -- blob: object URL */}
                     <img src={previews[i]} alt={r.name} className="block max-h-40 w-full object-contain" />
                   </div>
                   <span className="truncate text-sm text-ink" title={r.name}>{r.name}</span>
-                  <span className="font-mono text-[11px] text-muted">
+                  <span className="font-mono text-meta text-muted">
                     {r.width} × {r.height} px · {formatBytes(r.blob.size)}
                   </span>
                   <Button tone="secondary" onClick={() => downloadBlob(r.blob, r.name)}>

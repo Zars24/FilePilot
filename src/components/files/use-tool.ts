@@ -2,7 +2,9 @@
 
 import { useCallback, useReducer, useRef } from "react";
 import { validateSelection } from "@/lib/files/validate";
-import type { ValidateOptions } from "@/lib/files/validate";
+import type { FileError, ValidateOptions } from "@/lib/files/validate";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -127,6 +129,7 @@ function reducer(state: State, action: Action): State {
 export function useTool(opts: UseToolOptions): UseToolReturn {
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const abortRef = useRef<AbortController | null>(null);
+  const dict = useDict();
 
   const addFiles = useCallback(
     (incoming: File[]) => {
@@ -137,9 +140,15 @@ export function useTool(opts: UseToolOptions): UseToolReturn {
       };
       const result = validateSelection(incoming, validateOpts);
       if (!result.ok) {
+        const describe = (e: FileError) => {
+          if (e.code === "too-many") return dict.tool.tooMany(e.count ?? incoming.length, e.max ?? 0);
+          if (e.code === "too-large") return dict.tool.tooLarge(e.name ?? "", e.mb ?? 0);
+          if (e.code === "bad-type") return dict.tool.badType(e.name ?? "", e.badType ?? "");
+          return translateLabel(dict, e.message);
+        };
         dispatch({
           type: "error",
-          message: result.errors.map((e) => e.message).join("; "),
+          message: result.errors.map(describe).join("; "),
         });
         return;
       }
@@ -150,7 +159,7 @@ export function useTool(opts: UseToolOptions): UseToolReturn {
       }));
       dispatch({ type: "add", files: withState });
     },
-    [opts.accepts, opts.maxBytes, opts.maxFiles],
+    [opts.accepts, opts.maxBytes, opts.maxFiles, dict],
   );
 
   const removeFile = useCallback((index: number) => {
@@ -185,10 +194,10 @@ export function useTool(opts: UseToolOptions): UseToolReturn {
       .catch((err: unknown) => {
         if (ctrl.signal.aborted) return;
         const message =
-          err instanceof Error ? err.message : "Processing failed";
+          err instanceof Error ? err.message : translateLabel(dict, "Processing failed");
         dispatch({ type: "error", message });
       });
-  }, [opts, state.files]);
+  }, [opts, state.files, dict]);
 
   const cancel = useCallback(() => {
     abortRef.current?.abort();

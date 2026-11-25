@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { formatHtml } from "@/features/data/html";
 import { NumberInput } from "@/components/tools/controls";
 import {
@@ -51,8 +52,7 @@ export function HtmlFormatterTool({ tool }: { tool: ToolMeta }) {
       />
 
       <p className="text-xs text-muted">
-        Content inside &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is left exactly
-        as written.
+        {translateLabel(dict, "Content inside <pre>, <textarea>, <script> and <style> is left exactly as written.")}
       </p>
     </TextWorkbench>
   );

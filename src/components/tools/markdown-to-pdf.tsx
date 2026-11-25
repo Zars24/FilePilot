@@ -6,6 +6,8 @@ import { Checkbox, Select, Setting, baseName } from "@/components/tools/controls
 import { LIMITS } from "@/lib/files/validate";
 import { markdownToBlocks } from "@/features/doc/markdown";
 import { blocksToPdf } from "@/features/doc/pdf-flow";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -21,6 +23,7 @@ const SIZES = [
 ];
 
 export function MarkdownToPdfTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [family, setFamily] = useState("times");
   const [size, setSize] = useState("11");
   const [numbers, setNumbers] = useState(true);
@@ -35,7 +38,7 @@ export function MarkdownToPdfTool({ tool }: { tool: ToolMeta }) {
       onProgress(file.name, 20);
       const source = await file.text();
       const blocks = markdownToBlocks(source);
-      if (blocks.length === 0) throw new Error("This Markdown file has no content.");
+      if (blocks.length === 0) throw new Error(translateLabel(dict, "This Markdown file has no content."));
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
       onProgress(file.name, 60);
 
@@ -55,7 +58,7 @@ export function MarkdownToPdfTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [family, size, numbers],
+    [family, size, numbers, dict],
   );
 
   return (
@@ -80,9 +83,10 @@ export function MarkdownToPdfTool({ tool }: { tool: ToolMeta }) {
             </div>
           </div>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            Headings, paragraphs, lists, quotes, fenced code, tables and simple emphasis are
-            supported. HTML inside the Markdown is printed as literal text, and standard PDF fonts
-            mean characters outside Latin-1 become “?”.
+            {translateLabel(
+              dict,
+              "Headings, paragraphs, lists, quotes, fenced code, tables and simple emphasis are supported. HTML inside the Markdown is printed as literal text, and standard PDF fonts mean characters outside Latin-1 become \"?\".",
+            )}
           </p>
         </div>
       }

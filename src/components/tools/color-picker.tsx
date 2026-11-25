@@ -47,7 +47,7 @@ export function ColorPickerTool({ tool }: { tool: ToolMeta }) {
     const file = files[0];
     if (!file) return;
     if (file.size > LIMITS.imageBytes) {
-      setError(`${file.name} is larger than the ${Math.round(LIMITS.imageBytes / 1024 / 1024)} MB limit.`);
+      setError(dict.tool.tooLarge(file.name, Math.round(LIMITS.imageBytes / 1024 / 1024)));
       return;
     }
     setError(null);
@@ -64,7 +64,7 @@ export function ColorPickerTool({ tool }: { tool: ToolMeta }) {
       setLoading(false);
     };
     img.src = url;
-  }, [dict.states.error]);
+  }, [dict]);
 
   const pick = (clientX: number, clientY: number) => {
     const img = imgRef.current;
@@ -102,7 +102,7 @@ export function ColorPickerTool({ tool }: { tool: ToolMeta }) {
 
       {error && (
         <Panel className="border-l-2 border-l-danger p-4">
-          <p role="alert" className="text-sm text-danger">{error}</p>
+          <p role="alert" className="text-sm text-danger-text">{error}</p>
         </Panel>
       )}
 
@@ -112,7 +112,7 @@ export function ColorPickerTool({ tool }: { tool: ToolMeta }) {
         <div className="flex flex-col gap-4">
           <p className="text-xs text-muted">{dict.v2.pickHint}</p>
           <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
-            <div className="overflow-hidden rounded-[2px] border border-rule bg-surface">
+            <div className="overflow-hidden rounded-xs border border-rule bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element -- blob: object URL, next/image cannot optimize it */}
               <img
                 ref={imgRef}
@@ -131,23 +131,23 @@ export function ColorPickerTool({ tool }: { tool: ToolMeta }) {
             <div className="flex flex-col gap-3">
               <div
                 aria-hidden="true"
-                className="h-20 rounded-[2px] border border-rule"
+                className="h-20 rounded-xs border border-rule"
                 style={{ background: picked?.hex ?? "transparent" }}
               />
               {picked ? (
-                <dl className="flex flex-col gap-px overflow-hidden rounded-[2px] border border-rule bg-rule">
+                <dl className="flex flex-col gap-px overflow-hidden rounded-xs border border-rule bg-rule">
                   {[
                     { label: "HEX", value: picked.hex },
                     { label: "RGB", value: picked.rgb },
                     { label: "HSL", value: picked.hsl },
                   ].map((row) => (
                     <div key={row.label} className="flex items-center justify-between gap-2 bg-surface px-3 py-2">
-                      <dt className="font-mono text-[11px] text-muted">{row.label}</dt>
+                      <dt className="font-mono text-meta text-muted">{row.label}</dt>
                       <dd className="flex items-center gap-2">
                         <span className="font-mono text-xs text-ink">{row.value}</span>
                         <Button
                           tone="quiet"
-                          className="px-1.5 py-1 text-[11px]"
+                          className="px-1.5 py-1 text-meta"
                           onClick={() => copy(row.label, row.value)}
                           aria-label={`${dict.v2.copy} ${row.label}`}
                         >

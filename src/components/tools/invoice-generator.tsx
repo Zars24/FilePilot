@@ -75,7 +75,7 @@ export function InvoiceGeneratorTool({ tool }: { tool: ToolMeta }) {
             rows={3}
             onChange={(e) => setBusinessDetails(e.target.value)}
             placeholder={copy.addressHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
         <label className="flex flex-col gap-1.5">
@@ -85,7 +85,7 @@ export function InvoiceGeneratorTool({ tool }: { tool: ToolMeta }) {
             rows={3}
             onChange={(e) => setCustomerDetails(e.target.value)}
             placeholder={copy.addressHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
       </div>
@@ -154,7 +154,7 @@ export function InvoiceGeneratorTool({ tool }: { tool: ToolMeta }) {
             rows={3}
             onChange={(e) => setPayment(e.target.value)}
             placeholder={copy.paymentHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
         <label className="flex flex-col gap-1.5">
@@ -163,7 +163,7 @@ export function InvoiceGeneratorTool({ tool }: { tool: ToolMeta }) {
             value={notes}
             rows={3}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
       </div>

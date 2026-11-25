@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Button, Panel } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { buildQrSvg, type QrEcc } from "@/features/data/qr";
 import { downloadBlob } from "@/components/files/result-panel";
 import { Checkbox, ColorInput, NumberInput, Select } from "@/components/tools/controls";
@@ -65,7 +66,7 @@ export function QrCodeGeneratorTool({ tool }: { tool: ToolMeta }) {
 
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Error correction</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Error correction")}</span>
           <Select
             value={ecc}
             onChange={(value) => setEcc(value as QrEcc)}
@@ -90,28 +91,30 @@ export function QrCodeGeneratorTool({ tool }: { tool: ToolMeta }) {
         <>
           <Panel className="flex flex-col items-center gap-3 p-5">
             <div
-              className="w-full max-w-xs overflow-hidden rounded-[2px] border border-rule"
+              className="w-full max-w-xs overflow-hidden rounded-xs border border-rule"
               style={{ background: transparent ? "transparent" : light }}
               // The SVG is generated locally from a module matrix, no external input.
               dangerouslySetInnerHTML={{ __html: result.svg }}
             />
-            <p className="font-mono text-[11px] text-muted">
+            <p className="font-mono text-meta text-muted">
               {result.modules} × {result.modules} modules · {ecc} · {text.trim().length} characters
             </p>
           </Panel>
 
           <div className="flex flex-wrap gap-2">
             <Button tone="primary" onClick={() => void download("png")}>
-              Download PNG (1024 px)
+              {translateLabel(dict, "Download PNG (1024 px)")}
             </Button>
             <Button tone="secondary" onClick={() => void download("svg")}>
-              Download SVG
+              {translateLabel(dict, "Download SVG")}
             </Button>
           </div>
 
           <p className="text-xs text-muted">
-            Keep the margin and contrast high: a QR code with a dark background or a tiny quiet zone
-            often fails to scan. Everything is generated on this page.
+            {translateLabel(
+              dict,
+              "Keep the margin and contrast high: a QR code with a dark background or a tiny quiet zone often fails to scan. Everything is generated on this page.",
+            )}
           </p>
         </>
       )}

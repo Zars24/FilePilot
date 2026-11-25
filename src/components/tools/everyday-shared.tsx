@@ -9,6 +9,7 @@ import { plainText, type DocBlock } from "@/features/doc/model";
 import { blocksToPreviewHtml, printDocument } from "@/features/everyday/html";
 import { todayInput } from "@/features/everyday/dates";
 import { ErrorNote } from "@/components/tools/text-workbench";
+import { translateLabel } from "@/lib/i18n/label";
 
 // Shared pieces for the everyday tools: a labelled text field (the existing
 // controls cover numbers, selects and colours), a "today" default that survives
@@ -42,17 +43,18 @@ export function TextField({
   hint?: string;
   className?: string;
 }) {
+  const dict = useDict();
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-sm font-medium text-ink">{label}</span>
+      <span className="text-sm font-medium text-ink">{translateLabel(dict, label)}</span>
       <Field
         type={type}
         value={value}
-        placeholder={placeholder}
+        placeholder={placeholder && translateLabel(dict, placeholder)}
         onChange={(e) => onChange(e.target.value)}
         className={className}
       />
-      {hint && <span className="text-xs text-muted">{hint}</span>}
+      {hint && <span className="text-xs text-muted">{translateLabel(dict, hint)}</span>}
     </label>
   );
 }
@@ -61,7 +63,7 @@ export function TextField({
 export function DocumentPreview({ blocks }: { blocks: DocBlock[] }) {
   const html = useMemo(() => blocksToPreviewHtml(blocks), [blocks]);
   return (
-    <div className="overflow-hidden rounded-[2px] border border-rule bg-[#fbf9f4] shadow-[0_1px_3px_rgba(21,22,15,0.06)]">
+    <div className="overflow-hidden rounded-card border border-rule bg-[#fbf9f4] shadow-raised">
       {/* Content is escaped inside blocksToPreviewHtml; only the wrapper tags are ours. */}
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </div>
@@ -101,10 +103,10 @@ export function DocumentActions({
   return (
     <div className="flex flex-col gap-3 border-t border-rule pt-5">
       <div className="flex flex-wrap gap-2.5">
-        <Button tone="primary" className="min-h-10 px-4" onClick={() => printDocument(title, blocks)}>
+        <Button tone="primary" className="min-h-11 px-4" onClick={() => printDocument(title, blocks)}>
           {copy.print}
         </Button>
-        <Button tone="secondary" className="min-h-10" disabled={busy} onClick={() => void downloadPdf()}>
+        <Button tone="secondary" className="min-h-11" disabled={busy} onClick={() => void downloadPdf()}>
           {busy ? dict.states.loading : copy.downloadPdf}
         </Button>
         {children}

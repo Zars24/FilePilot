@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { cx } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { diffText, diffToUnified, type DiffKind } from "@/features/doc/text-diff";
 import { Checkbox } from "@/components/tools/controls";
 import {
@@ -60,13 +61,14 @@ export function TextDiffCheckerTool({ tool }: { tool: ToolMeta }) {
       </div>
 
       {tooBig && (
-        <p role="alert" className="text-sm text-danger">
-          Each side is limited to {MAX_LINES.toLocaleString("en-US")} lines so the comparison stays fast.
+        <p role="alert" className="text-sm text-danger-text">
+          {translateLabel(dict, "Each side is limited to")} {MAX_LINES.toLocaleString("en-US")}{" "}
+          {translateLabel(dict, "lines so the comparison stays fast.")}
         </p>
       )}
 
       {stats && (
-        <p className="font-mono text-[11px] text-muted">
+        <p className="font-mono text-meta text-muted">
           +{stats.added} added · −{stats.removed} removed · {stats.unchanged} unchanged
         </p>
       )}
@@ -74,8 +76,8 @@ export function TextDiffCheckerTool({ tool }: { tool: ToolMeta }) {
       {result && (
         <div
           role="group"
-          aria-label="Difference"
-          className="max-h-[28rem] overflow-auto rounded-[2px] border border-rule bg-surface font-mono text-[12px] leading-relaxed"
+          aria-label={translateLabel(dict, "Difference")}
+          className="max-h-[28rem] overflow-auto rounded-xs border border-rule bg-surface font-mono text-[12px] leading-relaxed"
         >
           {result.lines.length === 0 ? (
             <p className="p-4 text-muted">Both sides are empty.</p>

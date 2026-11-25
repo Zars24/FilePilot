@@ -7,6 +7,7 @@ import { LIMITS } from "@/lib/files/validate";
 import { extractPDFImages } from "@/features/pdf/extract";
 import { createZip } from "@/features/archive/zip";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -31,7 +32,7 @@ export function ExtractImagesTool({ tool }: { tool: ToolMeta }) {
         onProgress(file.name, 5 + pct * 0.85),
       );
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
-      if (images.length === 0) throw new Error("No embedded images found in this PDF.");
+      if (images.length === 0) throw new Error(translateLabel(dict, "No embedded images found in this PDF."));
 
       const base = file.name.replace(/\.pdf$/i, "");
       onProgress(file.name, 95);
@@ -51,7 +52,7 @@ export function ExtractImagesTool({ tool }: { tool: ToolMeta }) {
       onProgress(file.name, 100);
       return images.map((img) => ({ name: `${base}-${img.name}`, blob: img.blob, mime: "image/png" }));
     },
-    [packaging],
+    [packaging, dict],
   );
 
   return (

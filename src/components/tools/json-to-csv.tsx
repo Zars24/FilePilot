@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { jsonToRows } from "@/features/data/json";
 import { toCsv, type CsvDialect } from "@/features/doc/csv";
 import { Select } from "@/components/tools/controls";
@@ -39,7 +40,7 @@ export function JsonToCsvTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Delimiter</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Delimiter")}</span>
           <Select
             value={delimiter}
             onChange={(value) => setDelimiter(value as CsvDialect)}
@@ -75,8 +76,10 @@ export function JsonToCsvTool({ tool }: { tool: ToolMeta }) {
       <OutputArea label="CSV" value={csv} filename="converted.csv" mime="text/csv;charset=utf-8" rows={14} />
 
       <p className="text-xs text-muted">
-        Nested objects become dotted column names; arrays are kept as JSON text so no value is lost.
-        Missing keys leave an empty cell.
+        {translateLabel(
+          dict,
+          "Nested objects become dotted column names; arrays are kept as JSON text so no value is lost. Missing keys leave an empty cell.",
+        )}
       </p>
     </TextWorkbench>
   );

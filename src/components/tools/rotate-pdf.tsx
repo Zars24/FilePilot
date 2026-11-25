@@ -9,6 +9,7 @@ import { rotatePDF } from "@/features/pdf/write";
 import { getPageCount } from "@/features/pdf/render";
 import { parsePageRanges, expandRanges } from "@/features/pdf/lib/ranges";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -50,7 +51,7 @@ export function RotatePDFTool({ tool }: { tool: ToolMeta }) {
       const targets = range.trim()
         ? expandRanges(parsePageRanges(range, pages))
         : Array.from({ length: pages }, (_, i) => i + 1);
-      if (targets.length === 0) throw new Error("No valid pages in that range.");
+      if (targets.length === 0) throw new Error(translateLabel(dict, "No valid pages in that range."));
 
       const degrees = Number(angle) as 90 | 180 | 270;
       const data = await rotatePDF(
@@ -68,7 +69,7 @@ export function RotatePDFTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [angle, range],
+    [angle, range, dict],
   );
 
   return (

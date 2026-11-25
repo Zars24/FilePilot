@@ -94,16 +94,16 @@ export function CurrencyConverterTool({ tool }: { tool: ToolMeta }) {
 
       {state.status === "ready" && (
         <Panel className="flex flex-col gap-1.5 p-4">
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-meta text-muted">
             {copy.result}: {valid ? formatMoney(value, from, locale) : "—"} →
           </span>
           <span className="break-all font-mono text-2xl text-ink tabular-nums">
             {Number.isFinite(converted) ? formatMoney(converted, to, locale) : "—"}
           </span>
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-meta text-muted">
             {copy.rate}: 1 {from} = {formatNumber(rate, 6)} {to}
           </span>
-          <dl className="mt-1 flex flex-wrap gap-x-6 gap-y-1 border-t border-rule pt-2 font-mono text-[11px] text-muted">
+          <dl className="mt-1 flex flex-wrap gap-x-6 gap-y-1 border-t border-rule pt-2 font-mono text-meta text-muted">
             <div className="flex gap-1.5">
               <dt>{copy.source}</dt>
               <dd className="text-ink">{state.rates.source}</dd>

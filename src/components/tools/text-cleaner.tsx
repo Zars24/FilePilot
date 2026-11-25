@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { cleanText, type CleanOptions } from "@/features/text/lines";
 import { Checkbox } from "@/components/tools/controls";
 import {
@@ -51,7 +52,7 @@ export function TextCleanerTool({ tool }: { tool: ToolMeta }) {
       />
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 font-mono text-[11px] text-muted">What to clean</legend>
+        <legend className="mb-1 font-mono text-meta text-muted">{translateLabel(dict, "What to clean")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {OPTIONS.map((option) => (
             <Checkbox

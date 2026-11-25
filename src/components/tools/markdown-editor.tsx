@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { markdownToHtml } from "@/features/doc/markdown";
 import { Checkbox } from "@/components/tools/controls";
 import {
@@ -41,11 +42,11 @@ export function MarkdownEditorTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Document title</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Document title")}</span>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-64 rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+            className="w-64 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink"
           />
         </label>
         <Checkbox label="Show preview" checked={showPreview} onChange={setShowPreview} />
@@ -65,20 +66,22 @@ export function MarkdownEditorTool({ tool }: { tool: ToolMeta }) {
 
         {showPreview && (
           <div className="flex min-w-0 flex-col gap-1.5">
-            <span className="text-sm font-medium text-ink">Preview</span>
+            <span className="text-sm font-medium text-ink">{translateLabel(dict, "Preview")}</span>
             <iframe
-              title="Rendered preview"
+              title={translateLabel(dict, "Rendered preview")}
               srcDoc={html}
               sandbox=""
-              className="h-full min-h-[32rem] w-full resize-y rounded-[2px] border border-rule bg-white"
+              className="h-full min-h-[32rem] w-full resize-y rounded-card border border-rule bg-white"
             />
           </div>
         )}
       </div>
 
       <p className="text-xs text-muted">
-        Supports headings, lists, quotes, fenced code, tables and inline bold, italic, code and links.
-        The preview is sandboxed, so scripts in the Markdown cannot run.
+        {translateLabel(
+          dict,
+          "Supports headings, lists, quotes, fenced code, tables and inline bold, italic, code and links. The preview is sandboxed, so scripts in the Markdown cannot run.",
+        )}
       </p>
     </TextWorkbench>
   );

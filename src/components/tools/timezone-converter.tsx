@@ -96,14 +96,14 @@ export function TimeZoneConverterTool({ tool }: { tool: ToolMeta }) {
       {instant && !invalid && (
         <div className="grid gap-3 sm:grid-cols-2">
           <Panel className="flex flex-col gap-1 p-4">
-            <span className="font-mono text-[11px] text-muted">{source}</span>
+            <span className="font-mono text-meta text-muted">{source}</span>
             <span className="font-mono text-lg text-ink">{formatInZone(instant, source, locale)}</span>
-            <span className="font-mono text-[11px] text-muted">{offsetLabel(offsetMinutes(instant, source))}</span>
+            <span className="font-mono text-meta text-muted">{offsetLabel(offsetMinutes(instant, source))}</span>
           </Panel>
           <Panel className="flex flex-col gap-1 border-l-2 border-l-accent p-4">
-            <span className="font-mono text-[11px] text-muted">{target}</span>
+            <span className="font-mono text-meta text-muted">{target}</span>
             <span className="font-mono text-lg text-ink">{formatInZone(instant, target, locale)}</span>
-            <span className="font-mono text-[11px] text-muted">{offsetLabel(offsetMinutes(instant, target))}</span>
+            <span className="font-mono text-meta text-muted">{offsetLabel(offsetMinutes(instant, target))}</span>
           </Panel>
         </div>
       )}

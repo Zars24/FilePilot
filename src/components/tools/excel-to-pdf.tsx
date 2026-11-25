@@ -7,6 +7,8 @@ import { LIMITS } from "@/lib/files/validate";
 import { readZip } from "@/features/doc/ooxml";
 import { xlsxToBlocks } from "@/features/doc/sheet";
 import { blocksToPdf } from "@/features/doc/pdf-flow";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -24,6 +26,7 @@ const ORIENTATION = [
 ];
 
 export function ExcelToPdfTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [size, setSize] = useState("9");
   const [orientation, setOrientation] = useState("auto");
 
@@ -88,9 +91,10 @@ export function ExcelToPdfTool({ tool }: { tool: ToolMeta }) {
             </Setting>
           </div>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            Cell values are printed as a bordered table, one block per sheet. Formulas become their
-            calculated value only when the file already stores one; charts, images, colours and merged
-            cells are not reproduced. Only the first 26 columns of very wide sheets are trusted to fit.
+            {translateLabel(
+              dict,
+              "Cell values are printed as a bordered table, one block per sheet. Formulas become their calculated value only when the file already stores one; charts, images, colours and merged cells are not reproduced. Only the first 26 columns of very wide sheets are trusted to fit.",
+            )}
           </p>
         </div>
       }

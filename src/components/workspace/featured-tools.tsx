@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Badge, StatusDot, cx } from "@/components/ui/primitives";
+import { cx } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
 import { featuredSlugs, getTool } from "@/features/registry";
 
-// A deliberately different treatment from the catalog rows: three editorial
-// picks on one ruled panel, each numbered. "Start here" is a curated shortlist,
-// not a ranking.
+// A deliberately different treatment from the catalog rows: a lead pick with
+// room to breathe, then two ruled siblings. "Start here" is a curated
+// shortlist, not a ranking.
 export function FeaturedTools() {
   const dict = useDict();
   const featured = featuredSlugs
@@ -20,48 +20,54 @@ export function FeaturedTools() {
         <h2 id="featured-heading" className="font-display text-xl font-semibold text-ink">
           {dict.featured.label}
         </h2>
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        <span className="font-mono text-meta uppercase tracking-[0.14em] text-muted">
           {dict.featured.note}
         </span>
       </div>
 
-      <ul className="grid gap-px overflow-hidden border-x border-b border-rule bg-rule sm:grid-cols-3">
+      <ul className="grid border-b border-rule sm:grid-cols-2">
         {featured.map((tool, index) => {
           const label = dict.tools[tool.slug];
+          const lead = index === 0;
           return (
-            <li key={tool.slug} className="bg-surface">
+            <li
+              key={tool.slug}
+              className={cx(
+                lead ? "sm:col-span-2" : "border-t border-rule",
+                index === 1 && "sm:border-r sm:border-rule",
+              )}
+            >
               <Link
                 href={`/tools/${tool.slug}`}
                 prefetch={false}
                 transitionTypes={["nav-forward"]}
                 className={cx(
-                  "group flex h-full flex-col gap-2 p-5 transition-colors duration-[120ms]",
-                  "hover:bg-canvas focus-visible:outline-offset-[-2px]",
+                  "group flex h-full flex-col gap-2 transition-colors duration-[var(--duration-fast)]",
+                  "hover:bg-rule/15 focus-visible:outline-offset-[-2px]",
+                  lead ? "gap-3 p-5 sm:p-6" : "p-5",
                 )}
               >
                 <span className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] tabular-nums text-muted" aria-hidden="true">
+                  <span className="font-mono text-meta tabular-nums text-muted" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <Badge tone={tool.status === "ready" ? "accent" : "soon"}>
-                    {tool.status === "ready" ? (
-                      <>
-                        <StatusDot tone="progress" />
-                        {dict.tool.ready}
-                      </>
-                    ) : (
-                      dict.tool.soon
-                    )}
-                  </Badge>
+                  {tool.status !== "ready" && <span className="font-mono text-meta uppercase tracking-[0.08em] text-accent-text">{dict.tool.soon}</span>}
                 </span>
 
-                <span className="font-display text-lg font-semibold leading-snug text-ink underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-[120ms] group-hover:decoration-accent">
+                <span
+                  className={cx(
+                    "font-display font-semibold leading-snug text-ink underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-[var(--duration-fast)] group-hover:decoration-accent",
+                    lead ? "text-xl sm:text-2xl" : "text-lg",
+                  )}
+                >
                   {label.title}
                 </span>
 
-                <span className="text-sm leading-relaxed text-muted">{label.summary}</span>
+                <span className={cx("leading-relaxed text-muted", lead ? "max-w-[52ch] text-base" : "text-sm")}>
+                  {label.summary}
+                </span>
 
-                <span className="mt-auto flex items-center gap-1.5 pt-3 font-mono text-[11px] text-muted transition-colors duration-[120ms] group-hover:text-accent-text">
+                <span className="mt-auto flex items-center gap-1.5 pt-3 font-mono text-meta text-muted transition-colors duration-[var(--duration-fast)] group-hover:text-accent-text">
                   {dict.featured.open}
                   <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M3 8h10m0 0L9 4m4 4l-4 4" />

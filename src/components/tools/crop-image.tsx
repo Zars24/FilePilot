@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/primitives";
 import { cropImage, type ImageFormat } from "@/features/image/transform";
 import { LIMITS } from "@/lib/files/validate";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -88,7 +89,7 @@ export function CropImageTool({ tool }: { tool: ToolMeta }) {
       signal: AbortSignal,
     ): Promise<ToolResult[]> => {
       const target = files[0];
-      if (rect.width < 1 || rect.height < 1) throw new Error("Drag on the preview to select a crop area.");
+      if (rect.width < 1 || rect.height < 1) throw new Error(translateLabel(dict, "Drag on the preview to select a crop area."));
       onProgress(target.name, 30);
       const blob = await cropImage(target, rect, format as ImageFormat, quality / 100);
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
@@ -101,7 +102,7 @@ export function CropImageTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [rect, format, quality],
+    [rect, format, quality, dict],
   );
 
   const resetSelection = () => setRect({ x: 0, y: 0, width: natural.w, height: natural.h });
@@ -125,7 +126,7 @@ export function CropImageTool({ tool }: { tool: ToolMeta }) {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
-              className="relative w-full max-w-xl cursor-crosshair touch-none select-none overflow-hidden rounded-[2px] border border-rule bg-canvas"
+              className="relative w-full max-w-xl cursor-crosshair touch-none select-none overflow-hidden rounded-xs border border-rule bg-canvas"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- blob: object URL, next/image cannot optimize it */}
               <img src={preview} alt={dict.v2.cropPreview} className="block w-full" draggable={false} />

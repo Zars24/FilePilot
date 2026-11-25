@@ -6,6 +6,7 @@ import { LIMITS } from "@/lib/files/validate";
 import { organizePDF } from "@/features/pdf/write";
 import { getPageCount, renderThumbnail } from "@/features/pdf/render";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -97,10 +98,10 @@ export function OrganizePDFTool({ tool }: { tool: ToolMeta }) {
           {pageOrder.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {pageOrder.map((pageNum, i) => (
-                <div key={pageNum} className="flex flex-col items-center gap-1 rounded-[2px] border border-rule bg-surface p-2">
+                <div key={pageNum} className="flex flex-col items-center gap-1 rounded-xs border border-rule bg-surface p-2">
                   {thumbnails[pageNum] && (
                     // eslint-disable-next-line @next/next/no-img-element -- blob: object URL, next/image cannot optimize it
-                    <img src={thumbnails[pageNum]} alt={`Page ${pageNum}`} className="h-16 w-auto rounded-[1px] object-contain" />
+                    <img src={thumbnails[pageNum]} alt={`Page ${pageNum}`} className="h-16 w-auto rounded-xs object-contain" />
                   )}
                   <span className="font-mono text-xs text-muted">{pageNum}</span>
                   <div className="flex gap-1">
@@ -108,8 +109,8 @@ export function OrganizePDFTool({ tool }: { tool: ToolMeta }) {
                       type="button"
                       disabled={i === 0}
                       onClick={() => movePage(i, i - 1)}
-                      className="rounded-[2px] p-0.5 text-muted hover:text-ink disabled:opacity-30"
-                      aria-label="Move left"
+                      className="rounded-xs p-0.5 text-muted hover:text-ink disabled:opacity-30"
+                      aria-label={translateLabel(dict, "Move left")}
                     >
                       <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6" /></svg>
                     </button>
@@ -117,16 +118,16 @@ export function OrganizePDFTool({ tool }: { tool: ToolMeta }) {
                       type="button"
                       disabled={i === pageOrder.length - 1}
                       onClick={() => movePage(i, i + 1)}
-                      className="rounded-[2px] p-0.5 text-muted hover:text-ink disabled:opacity-30"
-                      aria-label="Move right"
+                      className="rounded-xs p-0.5 text-muted hover:text-ink disabled:opacity-30"
+                      aria-label={translateLabel(dict, "Move right")}
                     >
                       <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6" /></svg>
                     </button>
                     <button
                       type="button"
                       onClick={() => removePage(i)}
-                      className="rounded-[2px] p-0.5 text-muted hover:text-danger"
-                      aria-label="Remove page"
+                      className="rounded-xs p-0.5 text-muted hover:text-danger-text"
+                      aria-label={translateLabel(dict, "Remove page")}
                     >
                       <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
                     </button>

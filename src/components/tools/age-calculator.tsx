@@ -52,7 +52,7 @@ export function AgeCalculatorTool({ tool }: { tool: ToolMeta }) {
 
       {future && (
         <Panel className="border-l-2 border-l-danger p-3">
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-danger-text">
             {copy.future}
           </p>
         </Panel>
@@ -71,7 +71,7 @@ export function AgeCalculatorTool({ tool }: { tool: ToolMeta }) {
 
           {birthday && (
             <Panel className="flex flex-col gap-1 p-4">
-              <span className="font-mono text-[11px] text-muted">{copy.nextBirthday}</span>
+              <span className="font-mono text-meta text-muted">{copy.nextBirthday}</span>
               <span className="font-display text-lg font-semibold text-ink">
                 {formatDate(birthday.date, locale)}
               </span>

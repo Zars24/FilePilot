@@ -80,7 +80,7 @@ export function ResumeBuilderTool({ tool }: { tool: ToolMeta }) {
           value={summary}
           rows={4}
           onChange={(e) => setSummary(e.target.value)}
-          className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+          className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink"
         />
       </label>
 
@@ -128,7 +128,7 @@ export function ResumeBuilderTool({ tool }: { tool: ToolMeta }) {
                   value={entry.details}
                   rows={3}
                   onChange={(e) => updateEntry(key, entry.id, { details: e.target.value })}
-                  className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                  className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink"
                 />
               </label>
               <div className="flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export function ResumeBuilderTool({ tool }: { tool: ToolMeta }) {
             rows={3}
             onChange={(e) => setSkills(e.target.value)}
             placeholder={copy.skillsHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
         <label className="flex flex-col gap-1.5">
@@ -170,7 +170,7 @@ export function ResumeBuilderTool({ tool }: { tool: ToolMeta }) {
             rows={3}
             onChange={(e) => setLanguages(e.target.value)}
             placeholder={copy.languagesHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
       </div>

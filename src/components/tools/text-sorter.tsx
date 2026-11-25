@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { sortLines, splitLines, type SortMode } from "@/features/text/lines";
 import { Checkbox, Select } from "@/components/tools/controls";
 import {
@@ -47,7 +48,7 @@ export function TextSorterTool({ tool }: { tool: ToolMeta }) {
 
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Order</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Order")}</span>
           <Select
             value={mode}
             onChange={(value) => setMode(value as SortMode)}
@@ -60,7 +61,7 @@ export function TextSorterTool({ tool }: { tool: ToolMeta }) {
         <LoadTextButton onText={setText} />
       </div>
 
-      <p className="font-mono text-[11px] text-muted">{splitLines(text).length} lines in</p>
+      <p className="font-mono text-meta text-muted">{splitLines(text).length} lines in</p>
 
       <OutputArea label="Sorted" value={output} filename="sorted.txt" rows={10} />
     </TextWorkbench>

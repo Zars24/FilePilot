@@ -81,7 +81,7 @@ export function CollageTool({ tool }: { tool: ToolMeta }) {
           {thumbs.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label={dict.v2.collagePreview}>
               {thumbs.map((src, i) => (
-                <li key={`${src}-${i}`} className="size-16 overflow-hidden rounded-[2px] border border-rule bg-surface">
+                <li key={`${src}-${i}`} className="size-16 overflow-hidden rounded-xs border border-rule bg-surface">
                   {/* eslint-disable-next-line @next/next/no-img-element -- blob: object URL */}
                   <img src={src} alt="" className="size-full object-cover" />
                 </li>

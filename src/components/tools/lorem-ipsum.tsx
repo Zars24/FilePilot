@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { generateLorem, type LoremOptions } from "@/features/text/lorem";
 import { Checkbox, NumberInput, Select } from "@/components/tools/controls";
 import { OutputArea, TextArea, TextWorkbench } from "@/components/tools/text-workbench";
@@ -22,7 +23,7 @@ export function LoremIpsumTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Generate</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Generate")}</span>
           <Select
             value={options.unit}
             onChange={(unit) => setOptions((o) => ({ ...o, unit: unit as LoremOptions["unit"] }))}
@@ -47,7 +48,7 @@ export function LoremIpsumTool({ tool }: { tool: ToolMeta }) {
           onChange={(startWithClassic) => setOptions((o) => ({ ...o, startWithClassic }))}
         />
         <Button tone="primary" onClick={generate}>
-          Generate
+          {translateLabel(dict, "Generate")}
         </Button>
       </div>
 

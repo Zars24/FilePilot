@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { decodeBase64, encodeBase64 } from "@/features/data/codec";
 import { Button, cx } from "@/components/ui/primitives";
 import { Checkbox } from "@/components/tools/controls";
@@ -83,8 +84,10 @@ export function Base64EncoderTool({ tool }: { tool: ToolMeta }) {
       </div>
 
       <p className={cx("text-xs", "text-muted")}>
-        Text is encoded as UTF-8, so accents and emoji survive the round trip. For Base64 images, use
-        the dedicated Image to Base64 tool.
+        {translateLabel(
+          dict,
+          "Text is encoded as UTF-8, so accents and emoji survive the round trip. For Base64 images, use the dedicated Image to Base64 tool.",
+        )}
       </p>
     </TextWorkbench>
   );

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Panel } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { HASH_ALGORITHMS, hashBuffer, hashText, hmac, type HashAlgorithm } from "@/features/data/hash";
 import { formatBytes } from "@/components/files/file-list";
 import { Checkbox, Select } from "@/components/tools/controls";
@@ -36,11 +37,11 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
     try {
       if (withHmac) {
         if (!key) {
-          setError("Enter an HMAC key, or turn HMAC off.");
+          setError(translateLabel(dict, "Enter an HMAC key, or turn HMAC off."));
           return;
         }
         if (source === "file") {
-          setError("HMAC works on text. Switch to the text tab.");
+          setError(translateLabel(dict, "HMAC works on text. Switch to the text tab."));
           return;
         }
         setDigest(await hmac(text, { key, algorithm: algorithm === "SHA-512" ? "SHA-512" : "SHA-256" }));
@@ -48,7 +49,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
       }
       if (source === "file") {
         if (!file) {
-          setError("Choose a file first.");
+          setError(translateLabel(dict, "Choose a file first."));
           return;
         }
         setDigest(await hashBuffer(file.buffer, algorithm));
@@ -56,9 +57,9 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
       }
       setDigest(await hashText(text, algorithm));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "The hash could not be computed.");
+      setError(err instanceof Error ? err.message : translateLabel(dict, "The hash could not be computed."));
     }
-  }, [source, text, file, algorithm, withHmac, key]);
+  }, [source, text, file, algorithm, withHmac, key, dict]);
 
   // Recompute shortly after typing stops, so a fast typist does not queue hashes.
   useEffect(() => {
@@ -71,7 +72,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Algorithm</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Algorithm")}</span>
           <Select
             value={algorithm}
             onChange={(value) => setAlgorithm(value as HashAlgorithm)}
@@ -80,7 +81,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Input</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Input")}</span>
           <Select
             value={source}
             onChange={(value) => setSource(value as Source)}
@@ -92,7 +93,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
           />
         </label>
         <Button tone="primary" onClick={compute}>
-          Compute
+          {translateLabel(dict, "Compute")}
         </Button>
       </div>
 
@@ -119,12 +120,12 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
           </div>
           {withHmac && (
             <label className="flex flex-col gap-1.5">
-              <span className="text-sm font-medium text-ink">HMAC key</span>
+              <span className="text-sm font-medium text-ink">{translateLabel(dict, "HMAC key")}</span>
               <input
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
                 type="password"
-                className="w-full max-w-md rounded-[2px] border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink"
+                className="w-full max-w-md rounded-xs border border-rule bg-surface px-3 py-2 font-mono text-sm text-ink"
               />
               <span className="text-xs text-muted">HMAC supports SHA-256 and SHA-512 only.</span>
             </label>
@@ -135,7 +136,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
           <input
             ref={fileRef}
             type="file"
-            aria-label="Choose a file to hash"
+            aria-label={translateLabel(dict, "Choose a file to hash")}
             className="sr-only"
             onChange={async (e) => {
               const picked = e.target.files?.[0];
@@ -156,7 +157,7 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
             </Panel>
           )}
           <p className="text-xs text-muted">
-            Large files are read in memory once. Nothing is uploaded.
+            {translateLabel(dict, "Large files are read in memory once. Nothing is uploaded.")}
           </p>
         </>
       )}
@@ -175,14 +176,16 @@ export function HashGeneratorTool({ tool }: { tool: ToolMeta }) {
             }}
             disabled={!digest}
           >
-            Copy uppercase
+            {translateLabel(dict, "Copy uppercase")}
           </Button>
         </div>
       </div>
 
       <p className="text-xs text-muted">
-        SHA-1 and MD5 are included for checksums and legacy interop. Do not use them for passwords or
-        signatures — use SHA-256 or stronger.
+        {translateLabel(
+          dict,
+          "SHA-1 and MD5 are included for checksums and legacy interop. Do not use them for passwords or signatures - use SHA-256 or stronger.",
+        )}
       </p>
     </TextWorkbench>
   );

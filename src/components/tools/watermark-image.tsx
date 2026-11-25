@@ -8,6 +8,7 @@ import { watermarkImage } from "@/features/image/transform";
 import { hexToRgb } from "@/lib/color";
 import { LIMITS } from "@/lib/files/validate";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -35,7 +36,7 @@ export function WatermarkImageTool({ tool }: { tool: ToolMeta }) {
       onProgress: (file: string, pct: number) => void,
       signal: AbortSignal,
     ): Promise<ToolResult[]> => {
-      if (!text.trim()) throw new Error("Enter watermark text.");
+      if (!text.trim()) throw new Error(translateLabel(dict, "Enter watermark text."));
       const results: ToolResult[] = [];
       const pos = POSITIONS[posIndex];
 
@@ -63,7 +64,7 @@ export function WatermarkImageTool({ tool }: { tool: ToolMeta }) {
       }
       return results;
     },
-    [text, opacity, fontSize, color, posIndex, angle, tile],
+    [text, opacity, fontSize, color, posIndex, angle, tile, dict],
   );
 
   return (
@@ -97,7 +98,7 @@ export function WatermarkImageTool({ tool }: { tool: ToolMeta }) {
                     onClick={() => setPosIndex(i)}
                     disabled={tile}
                     className={
-                      "rounded-[2px] border px-2 py-1 text-xs transition-colors disabled:opacity-40 " +
+                      "rounded-xs border px-2 py-1 text-xs transition-colors disabled:opacity-40 " +
                       (posIndex === i
                         ? "border-accent-text bg-accent/10 text-accent-text"
                         : "border-rule text-muted hover:text-ink")

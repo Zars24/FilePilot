@@ -6,6 +6,7 @@ import { Select, Setting } from "@/components/tools/controls";
 import { LIMITS } from "@/lib/files/validate";
 import { extractPDFText } from "@/features/pdf/extract";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -36,7 +37,7 @@ export function ExtractTextTool({ tool }: { tool: ToolMeta }) {
 
       if (layout === "pages") {
         const only = pages.filter((p) => p.text.length > 0);
-        if (only.length === 0) throw new Error("No selectable text found in this PDF.");
+        if (only.length === 0) throw new Error(translateLabel(dict, "No selectable text found in this PDF."));
         return only.map((p) => ({
           name: `${base}-page-${String(p.pageNumber).padStart(3, "0")}.txt`,
           blob: new Blob([p.text], { type: textMime }),
@@ -49,14 +50,17 @@ export function ExtractTextTool({ tool }: { tool: ToolMeta }) {
         .join("\n\n");
       if (full.replace(/--- Page \d+ ---/g, "").trim().length === 0) {
         throw new Error(
-          "No selectable text found. This PDF is probably a scan; use OCR before extracting.",
+          translateLabel(
+            dict,
+            "No selectable text found. This PDF is probably a scan; use OCR before extracting.",
+          ),
         );
       }
       return [
         { name: `${base}.txt`, blob: new Blob([full], { type: textMime }), mime: "text/plain" },
       ];
     },
-    [layout],
+    [layout, dict],
   );
 
   return (

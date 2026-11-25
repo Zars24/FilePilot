@@ -171,12 +171,12 @@ export function BusinessCardGeneratorTool({ tool }: { tool: ToolMeta }) {
 
       <Panel className="flex flex-col items-center gap-2 p-4">
         <div
-          className="w-full max-w-xl overflow-hidden rounded-[2px] border border-rule shadow-sm [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+          className="w-full max-w-xl overflow-hidden rounded-card border border-rule shadow-sm [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
           style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }}
           // SVG is built locally from user input; every text node is XML-escaped.
           dangerouslySetInnerHTML={{ __html: svg }}
         />
-        <p className="font-mono text-[11px] text-muted">{copy.sizeNote}</p>
+        <p className="font-mono text-meta text-muted">{copy.sizeNote}</p>
       </Panel>
 
       <div className="flex flex-wrap gap-2">

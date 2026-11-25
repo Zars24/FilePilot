@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { decodeJwt } from "@/features/data/jwt";
 import { Badge, Panel } from "@/components/ui/primitives";
 import {
@@ -27,9 +28,10 @@ export function JwtDecoderTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <Panel className="border-l-2 border-l-accent p-3">
         <p className="text-sm text-ink">
-          <strong className="font-semibold">Decoding only.</strong> This tool reads the header and
-          payload. It does <em>not</em> verify the signature, so a decoded token is not proof that it
-          is genuine. Anything encoded in a JWT can be read by anyone — never put secrets in one.
+          {translateLabel(
+            dict,
+            "Decoding only. This tool reads the header and payload. It does not verify the signature, so a decoded token is not proof that it is genuine. Anything encoded in a JWT can be read by anyone — never put secrets in one.",
+          )}
         </p>
       </Panel>
 
@@ -40,7 +42,7 @@ export function JwtDecoderTool({ tool }: { tool: ToolMeta }) {
           onClick={() => setToken(SAMPLE)}
           className="text-sm text-accent-text underline underline-offset-2"
         >
-          Load a sample token
+          {translateLabel(dict, "Load a sample token")}
         </button>
       </div>
 
@@ -72,15 +74,15 @@ export function JwtDecoderTool({ tool }: { tool: ToolMeta }) {
           <JsonBlock title="Header" value={decoded.header} />
           <JsonBlock title="Payload" value={decoded.payload} />
 
-          <dl className="grid gap-px overflow-hidden rounded-[2px] border border-rule bg-rule sm:grid-cols-3">
+          <dl className="grid gap-px overflow-hidden rounded-xs border border-rule bg-rule sm:grid-cols-3">
             <TimeRow label="Issued at (iat)" value={decoded.times.issuedAt} />
             <TimeRow label="Expires at (exp)" value={decoded.times.expiresAt} />
             <TimeRow label="Not before (nbf)" value={decoded.times.notBefore} />
           </dl>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium text-ink">Signature (not verified)</span>
-            <code className="break-all rounded-[2px] border border-rule bg-canvas px-3 py-2 font-mono text-xs text-muted">
+            <span className="text-sm font-medium text-ink">{translateLabel(dict, "Signature (not verified)")}</span>
+            <code className="break-all rounded-xs border border-rule bg-canvas px-3 py-2 font-mono text-xs text-muted">
               {decoded.signature || "(empty)"}
             </code>
           </div>
@@ -95,7 +97,7 @@ function JsonBlock({ title, value }: { title: string; value: Record<string, unkn
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-mono text-[11px] text-muted">{title}</h2>
+        <h2 className="font-mono text-meta text-muted">{title}</h2>
         <CopyButton value={text} label={`Copy ${title.toLowerCase()}`} />
       </div>
       <TextArea label={`${title} JSON`} value={text} readOnly rows={8} />
@@ -106,7 +108,7 @@ function JsonBlock({ title, value }: { title: string; value: Record<string, unkn
 function TimeRow({ label, value }: { label: string; value?: string }) {
   return (
     <div className="flex flex-col gap-0.5 bg-surface px-3 py-2">
-      <dt className="font-mono text-[11px] text-muted">{label}</dt>
+      <dt className="font-mono text-meta text-muted">{label}</dt>
       <dd className="break-all font-mono text-xs text-ink">{value ?? "—"}</dd>
     </div>
   );

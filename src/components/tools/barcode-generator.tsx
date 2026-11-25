@@ -84,12 +84,12 @@ export function BarcodeGeneratorTool({ tool }: { tool: ToolMeta }) {
         <>
           <Panel className="flex flex-col items-center gap-3 p-5">
             <div
-              className="w-full max-w-md overflow-hidden rounded-[2px] border border-rule [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+              className="w-full max-w-md overflow-hidden rounded-xs border border-rule [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
               style={{ background: light }}
               // The SVG is generated locally from the module matrix, no external input.
               dangerouslySetInnerHTML={{ __html: result.svg }}
             />
-            <p className="font-mono text-[11px] text-muted">
+            <p className="font-mono text-meta text-muted">
               {format} · {result.text} · {result.modules} modules
               {result.checksumAdded ? ` · ${copy.checksumAdded}` : ""}
             </p>

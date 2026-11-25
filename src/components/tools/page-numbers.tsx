@@ -8,6 +8,7 @@ import { LIMITS } from "@/lib/files/validate";
 import { addPageNumbers } from "@/features/pdf/edit";
 import { hexToRgb } from "@/lib/color";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -34,7 +35,7 @@ export function PageNumbersTool({ tool }: { tool: ToolMeta }) {
       signal: AbortSignal,
     ): Promise<ToolResult[]> => {
       const file = files[0];
-      if (!pattern.trim()) throw new Error("Enter a page number format.");
+      if (!pattern.trim()) throw new Error(translateLabel(dict, "Enter a page number format."));
       onProgress(file.name, 20);
 
       const buf = await file.arrayBuffer();
@@ -57,7 +58,7 @@ export function PageNumbersTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [pattern, start, skipFirst, position, fontSize, color],
+    [pattern, start, skipFirst, position, fontSize, color, dict],
   );
 
   return (

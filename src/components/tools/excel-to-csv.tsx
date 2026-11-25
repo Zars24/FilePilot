@@ -7,6 +7,8 @@ import { LIMITS } from "@/lib/files/validate";
 import { readZip } from "@/features/doc/ooxml";
 import { readXlsx } from "@/features/doc/sheet";
 import { toCsv, type CsvDialect } from "@/features/doc/csv";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -17,6 +19,7 @@ const DELIMITERS = [
 ];
 
 export function ExcelToCsvTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [delimiter, setDelimiter] = useState(",");
   const [allSheets, setAllSheets] = useState(false);
 
@@ -30,7 +33,7 @@ export function ExcelToCsvTool({ tool }: { tool: ToolMeta }) {
       onProgress(file.name, 25);
       const sheets = readXlsx(readZip(await file.arrayBuffer()));
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
-      if (sheets.length === 0) throw new Error("This workbook has no readable sheets.");
+      if (sheets.length === 0) throw new Error(translateLabel(dict, "This workbook has no readable sheets."));
       onProgress(file.name, 70);
 
       const sep = (delimiter === "tab" ? "\t" : delimiter) as CsvDialect;
@@ -46,7 +49,7 @@ export function ExcelToCsvTool({ tool }: { tool: ToolMeta }) {
       onProgress(file.name, 100);
       return results;
     },
-    [delimiter, allSheets],
+    [delimiter, allSheets, dict],
   );
 
   return (

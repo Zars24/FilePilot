@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { generateUuids, type UuidVersion } from "@/features/data/uuid";
 import { Checkbox, NumberInput, Select } from "@/components/tools/controls";
 import { CopyButton, DownloadButton, TextArea, TextWorkbench } from "@/components/tools/text-workbench";
@@ -24,7 +25,7 @@ export function UuidGeneratorTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Version</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Version")}</span>
           <Select
             value={version}
             onChange={(value) => setVersion(value as UuidVersion)}
@@ -38,7 +39,7 @@ export function UuidGeneratorTool({ tool }: { tool: ToolMeta }) {
         <NumberInput label="How many" value={count} min={1} max={500} onChange={setCount} />
         <Checkbox label="Uppercase" checked={upper} onChange={setUpper} />
         <Button tone="primary" onClick={generate}>
-          Generate
+          {translateLabel(dict, "Generate")}
         </Button>
       </div>
 
@@ -53,8 +54,10 @@ export function UuidGeneratorTool({ tool }: { tool: ToolMeta }) {
       </div>
 
       <p className="text-xs text-muted">
-        v4 uses <code className="font-mono">crypto.randomUUID</code>. v7 puts a millisecond timestamp
-        first, so IDs sort by creation time — handy for database keys.
+        {translateLabel(
+          dict,
+          "v4 uses crypto.randomUUID. v7 puts a millisecond timestamp first, so IDs sort by creation time - handy for database keys.",
+        )}
       </p>
     </TextWorkbench>
   );

@@ -3,8 +3,10 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeScript } from "@/components/providers/theme-script";
 import { PreferencesProvider } from "@/components/providers/preferences";
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Header } from "@/components/shell/header";
 import { Footer } from "@/components/shell/footer";
+import { SkipLink } from "@/components/shell/skip-link";
 import { en } from "@/i18n";
 import { siteName, siteUrl } from "@/lib/site";
 
@@ -42,22 +44,19 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // ThemeScript sets data-theme / lang before hydration, so the server markup and
+  // the live DOM intentionally differ on <html>.
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full`}
+      suppressHydrationWarning
     >
-      <head>
+      <body className="flex min-h-dvh flex-col">
         <ThemeScript />
-      </head>
-      <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="absolute left-3 top-[-40px] z-[60] rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink transition-all duration-[120ms] focus:top-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {en.nav.skip}
-        </a>
+        <SmoothScroll />
         <PreferencesProvider>
+          <SkipLink />
           <Header />
           <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
             {children}

@@ -1,3 +1,5 @@
+import Script from "next/script";
+
 // Inline, render-blocking script: applies the saved (or system) theme before the
 // first paint so there is no flash of the wrong theme (blueprint §5.5).
 const script = `
@@ -15,10 +17,11 @@ const script = `
 
 export function ThemeScript() {
   return (
-    <script
+    <Script
+      id="theme-init"
+      strategy="beforeInteractive"
       // Static, self-authored string — no user input is interpolated.
       dangerouslySetInnerHTML={{ __html: script }}
-      suppressHydrationWarning
     />
   );
 }

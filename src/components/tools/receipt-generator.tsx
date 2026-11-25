@@ -67,7 +67,7 @@ export function ReceiptGeneratorTool({ tool }: { tool: ToolMeta }) {
             rows={2}
             onChange={(e) => setBusinessDetails(e.target.value)}
             placeholder={copy.addressHint}
-            className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+            className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
           />
         </label>
         <TextField label={copy.date} type="date" value={date} onChange={setDate} />
@@ -139,7 +139,7 @@ export function ReceiptGeneratorTool({ tool }: { tool: ToolMeta }) {
           value={notes}
           rows={2}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full resize-y rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
+          className="w-full resize-y rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted"
         />
       </label>
 

@@ -18,3 +18,9 @@ export const localeNames: Record<Locale, string> = {
   en: "English",
   id: "Bahasa Indonesia",
 };
+
+/** Compact labels for the header switcher. */
+export const localeShortNames: Record<Locale, string> = {
+  en: "EN",
+  id: "ID",
+};

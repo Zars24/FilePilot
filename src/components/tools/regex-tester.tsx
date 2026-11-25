@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Panel, cx } from "@/components/ui/primitives";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import {
   analyzePattern,
   highlightRanges,
@@ -107,14 +108,14 @@ export function RegexTesterTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-col gap-2">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Pattern</span>
-          <div className="flex items-center gap-1 rounded-[2px] border border-rule bg-surface px-3 py-2 font-mono text-sm">
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Pattern")}</span>
+          <div className="flex items-center gap-1 rounded-xs border border-rule bg-surface px-3 py-2 font-mono text-sm">
             <span className="text-muted">/</span>
             <input
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               spellCheck={false}
-              aria-label="Regular expression"
+              aria-label={translateLabel(dict, "Regular expression")}
               className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-muted"
               placeholder="\\bword\\b"
             />
@@ -133,7 +134,7 @@ export function RegexTesterTool({ tool }: { tool: ToolMeta }) {
             />
           ))}
           <Button tone="primary" onClick={run} disabled={blocked}>
-            Test pattern
+            {translateLabel(dict, "Test pattern")}
           </Button>
         </div>
       </div>
@@ -142,8 +143,8 @@ export function RegexTesterTool({ tool }: { tool: ToolMeta }) {
         <Panel className={cx("border-l-2 p-3", blocked ? "border-l-danger" : "border-l-accent")}>
           <ul className="flex flex-col gap-1.5">
             {risks.map((risk, i) => (
-              <li key={i} className={cx("text-sm", risk.level === "high" ? "text-danger" : "text-muted")}>
-                <strong className="font-mono text-[11px] uppercase">{risk.level}</strong> — {risk.message}
+              <li key={i} className={cx("text-sm", risk.level === "high" ? "text-danger-text" : "text-muted")}>
+                <strong className="font-mono text-meta uppercase">{risk.level}</strong> — {risk.message}
               </li>
             ))}
           </ul>
@@ -156,11 +157,11 @@ export function RegexTesterTool({ tool }: { tool: ToolMeta }) {
 
       {segments.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h2 className="font-mono text-[11px] text-muted">Highlighted matches</h2>
-          <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-[2px] border border-rule bg-canvas p-3 font-mono text-[12px] leading-relaxed text-ink">
+          <h2 className="font-mono text-meta text-muted">Highlighted matches</h2>
+          <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-xs border border-rule bg-canvas p-3 font-mono text-[12px] leading-relaxed text-ink">
             {segments.map((segment, i) =>
               segment.hit ? (
-                <mark key={i} className="rounded-[2px] bg-accent/40 text-ink">
+                <mark key={i} className="rounded-xs bg-accent/40 text-ink">
                   {segment.text}
                 </mark>
               ) : (
@@ -173,18 +174,18 @@ export function RegexTesterTool({ tool }: { tool: ToolMeta }) {
 
       {matches.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h2 className="font-mono text-[11px] text-muted">
+          <h2 className="font-mono text-meta text-muted">
             {matches.length.toLocaleString("en-US")} match{matches.length === 1 ? "" : "es"}
             {truncated ? ` (stopped at ${REGEX_MATCH_LIMIT.toLocaleString("en-US")})` : ""}
           </h2>
-          <div className="max-h-96 overflow-auto rounded-[2px] border border-rule">
+          <div className="max-h-96 overflow-auto rounded-xs border border-rule">
             <table className="w-full border-collapse text-sm">
               <thead className="sticky top-0">
                 <tr>
-                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-[11px] text-muted">#</th>
-                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-[11px] text-muted">Index</th>
-                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-[11px] text-muted">Match</th>
-                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-[11px] text-muted">Groups</th>
+                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-meta text-muted">#</th>
+                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-meta text-muted">Index</th>
+                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-meta text-muted">Match</th>
+                  <th className="border-b border-rule bg-canvas px-2 py-1.5 text-left font-mono text-meta text-muted">Groups</th>
                 </tr>
               </thead>
               <tbody>

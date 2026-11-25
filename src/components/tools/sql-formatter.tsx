@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { formatSql } from "@/features/data/sql";
 import { NumberInput } from "@/components/tools/controls";
 import {
@@ -45,8 +46,10 @@ export function SqlFormatterTool({ tool }: { tool: ToolMeta }) {
       <OutputArea label="Formatted SQL" value={result?.ok ? result.output : ""} filename="query.sql" rows={16} />
 
       <p className="text-xs text-muted">
-        Strings, quoted identifiers and comments are never altered. This formats layout only — it does
-        not parse or validate SQL semantics.
+        {translateLabel(
+          dict,
+          "Strings, quoted identifiers and comments are never altered. This formats layout only — it does not parse or validate SQL semantics.",
+        )}
       </p>
     </TextWorkbench>
   );

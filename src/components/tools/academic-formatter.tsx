@@ -17,6 +17,7 @@ import {
 } from "@/features/doc/academic-format";
 import { cloneSettings, presetOptions, presets, type PresetId } from "@/features/doc/presets";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 
 const ALIGN = [
@@ -87,7 +88,7 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
     const file = files[0];
     if (!file) return;
     if (file.size > LIMITS.docBytes) {
-      setError(`${file.name} is larger than the ${Math.round(LIMITS.docBytes / 1024 / 1024)} MB limit.`);
+      setError(dict.tool.tooLarge(file.name, Math.round(LIMITS.docBytes / 1024 / 1024)));
       return;
     }
     try {
@@ -100,7 +101,7 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
       setLoaded(null);
       setError(err instanceof Error ? err.message : dict.states.error);
     }
-  }, [dict.states.error]);
+  }, [dict]);
 
   const run = () => {
     if (!loaded) return;
@@ -132,14 +133,16 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
     <div className="flex flex-col gap-6" role="region" aria-label={title}>
       <Panel className="flex flex-col gap-2 border-l-2 border-l-accent p-4">
         <p className="text-sm text-ink">
-          This tool restyles the document you upload. It never rewrites, shortens or deletes text, and
-          the original file is never overwritten — the result is a new .docx download.
+          {translateLabel(
+            dict,
+            "This tool restyles the document you upload. It never rewrites, shortens or deletes text, and the original file is never overwritten — the result is a new .docx download.",
+          )}
         </p>
         <p className="text-xs leading-relaxed text-muted">
-          Only formatting properties are changed: paragraph and character styles, section margins,
-          heading numbering, headers, footers and the table of contents field. Tables, images,
-          equations, citations and reference lists keep their content; anything that cannot be
-          guaranteed is listed in the report for manual review.
+          {translateLabel(
+            dict,
+            "Only formatting properties are changed: paragraph and character styles, section margins, heading numbering, headers, footers and the table of contents field. Tables, images, equations, citations and reference lists keep their content; anything that cannot be guaranteed is listed in the report for manual review.",
+          )}
         </p>
       </Panel>
 
@@ -152,7 +155,7 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
           />
           {error && (
             <Panel className="border-l-2 border-l-danger p-4">
-              <p role="alert" className="text-sm text-danger">{error}</p>
+              <p role="alert" className="text-sm text-danger-text">{error}</p>
             </Panel>
           )}
         </>
@@ -163,9 +166,11 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium text-ink">{loaded.file.name}</p>
-              <p className="font-mono text-[11px] text-muted">
-                {loaded.beforeReport.counts.paragraphs} paragraphs · {loaded.beforeReport.counts.headings} headings ·{" "}
-                {loaded.beforeReport.counts.tables} tables · {loaded.beforeReport.counts.images} images
+              <p className="font-mono text-meta text-muted">
+                {loaded.beforeReport.counts.paragraphs} {translateLabel(dict, "paragraphs")} ·{" "}
+                {loaded.beforeReport.counts.headings} {translateLabel(dict, "Headings")} ·{" "}
+                {loaded.beforeReport.counts.tables} {translateLabel(dict, "Tables")} ·{" "}
+                {loaded.beforeReport.counts.images} {translateLabel(dict, "Images")}
               </p>
             </div>
             <Button tone="quiet" onClick={() => { setLoaded(null); setResult(null); }}>
@@ -174,12 +179,12 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
           </div>
 
           <PreviewPanel
-            title="Before"
+            title={translateLabel(dict, "Before")}
             blocks={loaded.before}
             plain
             note={
               loaded.beforeReport.hasExistingToc
-                ? "Existing table of contents detected."
+                ? translateLabel(dict, "Existing table of contents detected.")
                 : undefined
             }
           />
@@ -189,8 +194,10 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
               <Select value={preset} onChange={choosePreset} options={presetOptions} ariaLabel="Preset" />
             </Setting>
 
-            <details className="rounded-[2px] border border-rule bg-surface p-4" open>
-              <summary className="cursor-pointer text-sm font-medium text-ink">Page and body text</summary>
+            <details className="rounded-xs border border-rule bg-surface p-4" open>
+              <summary className="cursor-pointer text-sm font-medium text-ink">
+                {translateLabel(dict, "Page and body text")}
+              </summary>
               <div className="mt-4 flex flex-col gap-5">
                 <div className="flex flex-wrap gap-5">
                   <NumberInput label="Top margin (cm)" value={settings.margins.top} min={1} max={6} onChange={(v) => patch({ margins: { ...settings.margins, top: v } })} className="w-24" />
@@ -214,15 +221,17 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
               </div>
             </details>
 
-            <details className="rounded-[2px] border border-rule bg-surface p-4">
-              <summary className="cursor-pointer text-sm font-medium text-ink">Headings</summary>
+            <details className="rounded-xs border border-rule bg-surface p-4">
+              <summary className="cursor-pointer text-sm font-medium text-ink">
+                {translateLabel(dict, "Headings")}
+              </summary>
               <div className="mt-4 flex flex-col gap-5">
                 {([0, 1, 2] as const).map((index) => {
                   const heading = settings.headings[index];
                   const label = index === 0 ? "Chapter (BAB)" : index === 1 ? "Sub-chapter" : "Sub-sub-chapter";
                   return (
                     <div key={index} className="flex flex-col gap-3 border-b border-rule pb-4 last:border-b-0 last:pb-0">
-                      <p className="font-mono text-[11px] text-muted">{label}</p>
+                      <p className="font-mono text-meta text-muted">{translateLabel(dict, label)}</p>
                       <div className="flex flex-wrap items-end gap-5">
                         <NumberInput label="Size (pt)" value={heading.sizePt} min={8} max={20} onChange={(v) => patchHeading(index, { sizePt: v })} />
                         <Setting label="Alignment">
@@ -241,8 +250,10 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
               </div>
             </details>
 
-            <details className="rounded-[2px] border border-rule bg-surface p-4">
-              <summary className="cursor-pointer text-sm font-medium text-ink">Numbering, pages, header and contents</summary>
+            <details className="rounded-xs border border-rule bg-surface p-4">
+              <summary className="cursor-pointer text-sm font-medium text-ink">
+                {translateLabel(dict, "Numbering, pages, header and contents")}
+              </summary>
               <div className="mt-4 flex flex-col gap-4">
                 <div className="flex flex-wrap gap-6">
                   <Checkbox label="Number chapters (BAB I, 1.1, 1.1.1)" checked={settings.numbering} onChange={(v) => patch({ numbering: v })} />
@@ -261,8 +272,10 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
                   </Setting>
                 )}
                 <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-                  Chapter numbering only applies to headings the formatter can recognise. Front and back
-                  matter (Kata Pengantar, Daftar Isi, Daftar Pustaka, …) is styled but never numbered.
+                  {translateLabel(
+                    dict,
+                    "Chapter numbering only applies to headings the formatter can recognise. Front and back matter (Kata Pengantar, Daftar Isi, Daftar Pustaka, …) is styled but never numbered.",
+                  )}
                 </p>
               </div>
             </details>
@@ -270,17 +283,19 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
 
           {error && (
             <Panel className="border-l-2 border-l-danger p-4">
-              <p role="alert" className="text-sm text-danger">{error}</p>
+              <p role="alert" className="text-sm text-danger-text">{error}</p>
             </Panel>
           )}
 
           <div className="flex flex-wrap gap-3">
             <Button tone="primary" className="min-h-11" onClick={run} disabled={busy}>
-              {busy ? "Formatting…" : "Format document"}
+              {busy
+                ? translateLabel(dict, "Formatting…")
+                : translateLabel(dict, "Format document")}
             </Button>
             {result && (
               <Button tone="secondary" className="min-h-11" onClick={() => downloadBlob(result.blob, result.name)}>
-                Download {result.name}
+                {dict.tool.download} {result.name}
               </Button>
             )}
           </div>
@@ -290,7 +305,9 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
       {result && (
         <>
           <Panel className="flex flex-col gap-3 p-5">
-            <h2 className="font-display text-base font-semibold text-ink">Formatting report</h2>
+            <h2 className="font-display text-base font-semibold text-ink">
+              {translateLabel(dict, "Formatting report")}
+            </h2>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
               {[
                 ["Paragraphs", result.report.counts.paragraphs],
@@ -303,14 +320,14 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
                 ["List items", result.report.counts.listItems],
               ].map(([label, value]) => (
                 <div key={String(label)} className="flex items-baseline justify-between gap-3 border-b border-rule pb-1">
-                  <dt className="text-xs text-muted">{label}</dt>
+                  <dt className="text-xs text-muted">{translateLabel(dict, String(label))}</dt>
                   <dd className="font-mono text-sm text-ink tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="flex flex-col gap-2">
-              <p className="font-mono text-[11px] text-muted">Applied</p>
+              <p className="font-mono text-meta text-muted">{translateLabel(dict, "Applied")}</p>
               <ul className="flex flex-col gap-1 text-sm text-ink">
                 {result.report.applied.map((item) => (
                   <li key={item} className="flex gap-2">
@@ -323,7 +340,7 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
 
             {result.report.skipped.length > 0 && (
               <div className="flex flex-col gap-2">
-                <p className="font-mono text-[11px] text-muted">Needs manual review</p>
+                <p className="font-mono text-meta text-muted">{translateLabel(dict, "Needs manual review")}</p>
                 <ul className="flex flex-col gap-2 text-sm">
                   {result.report.skipped.map((item, i) => (
                     <li key={`${item.item}-${i}`} className="flex flex-col gap-0.5">
@@ -337,7 +354,7 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
 
             {result.report.warnings.length > 0 && (
               <div className="flex flex-col gap-2">
-                <p className="font-mono text-[11px] text-muted">Notes</p>
+                <p className="font-mono text-meta text-muted">{translateLabel(dict, "Notes")}</p>
                 <ul className="flex list-disc flex-col gap-1 pl-5 text-xs leading-relaxed text-muted">
                   {result.report.warnings.map((warning) => (
                     <li key={warning}>{warning}</li>
@@ -348,12 +365,15 @@ export function AcademicFormatterTool({ tool }: { tool: ToolMeta }) {
 
             <p className="text-xs text-muted">
               {changed
-                ? "Compare the before and after previews below. Word shows the final pagination once the file is opened."
-                : "Nothing was changed."}
+                ? translateLabel(
+                    dict,
+                    "Compare the before and after previews below. Word shows the final pagination once the file is opened.",
+                  )
+                : translateLabel(dict, "Nothing was changed.")}
             </p>
           </Panel>
 
-          <PreviewPanel title="After" blocks={result.after} />
+          <PreviewPanel title={translateLabel(dict, "After")} blocks={result.after} />
         </>
       )}
     </div>
@@ -371,20 +391,23 @@ function PreviewPanel({
   plain?: boolean;
   note?: string;
 }) {
+  const dict = useDict();
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="font-mono text-[11px] text-muted">{title}</p>
+        <p className="font-mono text-meta text-muted">{title}</p>
         {note && <p className="text-xs text-muted">{note}</p>}
       </div>
-      <div className="max-h-96 overflow-auto rounded-[2px] border border-rule bg-surface p-4">
-        {blocks.length === 0 && <p className="text-sm text-muted">No text blocks detected.</p>}
+      <div className="max-h-96 overflow-auto rounded-xs border border-rule bg-surface p-4">
+        {blocks.length === 0 && (
+          <p className="text-sm text-muted">{translateLabel(dict, "No text blocks detected.")}</p>
+        )}
         <div className="flex flex-col gap-2">
           {blocks.map((block, i) => {
             if (block.kind === "image") {
               return (
-                <p key={i} className="rounded-[2px] border border-dashed border-rule px-3 py-2 text-xs text-muted">
-                  [image kept in place]
+                <p key={i} className="rounded-xs border border-dashed border-rule px-3 py-2 text-xs text-muted">
+                  {translateLabel(dict, "[image kept in place]")}
                 </p>
               );
             }

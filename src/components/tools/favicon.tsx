@@ -7,6 +7,7 @@ import { createZip } from "@/features/archive/zip";
 import { makeFavicon, type FaviconSize } from "@/features/image/transform";
 import { LIMITS } from "@/lib/files/validate";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -36,7 +37,7 @@ export function FaviconTool({ tool }: { tool: ToolMeta }) {
       signal: AbortSignal,
     ): Promise<ToolResult[]> => {
       const file = files[0];
-      if (selected.length === 0) throw new Error("Pick at least one icon size.");
+      if (selected.length === 0) throw new Error(translateLabel(dict, "Pick at least one icon size."));
       const sizes = [...selected].sort((a, b) => a - b);
       const bg = useBackground ? background : null;
 
@@ -63,7 +64,7 @@ export function FaviconTool({ tool }: { tool: ToolMeta }) {
         { name: "favicons.zip", blob: zip, mime: "application/zip" },
       ];
     },
-    [selected, useBackground, background],
+    [selected, useBackground, background, dict],
   );
 
   return (

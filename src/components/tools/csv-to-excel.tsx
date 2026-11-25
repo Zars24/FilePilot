@@ -7,6 +7,8 @@ import { LIMITS } from "@/lib/files/validate";
 import { parseCsv, type CsvDialect } from "@/features/doc/csv";
 import { buildXlsx } from "@/features/doc/sheet";
 import { writeZip } from "@/features/doc/ooxml";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -18,6 +20,7 @@ const DELIMITERS = [
 ];
 
 export function CsvToExcelTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [delimiter, setDelimiter] = useState("auto");
 
   const process = useCallback(
@@ -31,7 +34,7 @@ export function CsvToExcelTool({ tool }: { tool: ToolMeta }) {
       const text = await file.text();
       const dialect = delimiter === "auto" ? undefined : ((delimiter === "tab" ? "\t" : delimiter) as CsvDialect);
       const rows = parseCsv(text, dialect);
-      if (rows.length === 0) throw new Error("No rows found in this CSV file.");
+      if (rows.length === 0) throw new Error(translateLabel(dict, "No rows found in this CSV file."));
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
       onProgress(file.name, 70);
 
@@ -48,7 +51,7 @@ export function CsvToExcelTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [delimiter],
+    [delimiter, dict],
   );
 
   return (

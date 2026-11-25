@@ -8,6 +8,7 @@ import { downloadBlob } from "@/components/files/result-panel";
 import { LIMITS } from "@/lib/files/validate";
 import { diffText, diffToUnified, type DiffLine } from "@/features/doc/text-diff";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 
 type Side = { name: string; text: string };
@@ -23,18 +24,18 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
 
   const read = useCallback(async (file: File): Promise<Side | null> => {
     if (file.size > LIMITS.textBytes) {
-      setError(`${file.name} is larger than the ${Math.round(LIMITS.textBytes / 1024 / 1024)} MB limit.`);
+      setError(dict.tool.tooLarge(file.name, Math.round(LIMITS.textBytes / 1024 / 1024)));
       return null;
     }
     return { name: file.name, text: await file.text() };
-  }, []);
+  }, [dict]);
 
   const load = useCallback(
     async (files: File[]) => {
       const sides = await Promise.all(files.map(read));
       const valid = sides.filter((s): s is Side => s !== null);
       if (valid.length < 2) {
-        setError("Select two text files to compare.");
+        setError(translateLabel(dict, "Select two text files to compare."));
         return;
       }
       setError(null);
@@ -42,7 +43,7 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
       setRight(valid[1]);
       setDiff(null);
     },
-    [read],
+    [read, dict],
   );
 
   const compare = () => {
@@ -59,7 +60,7 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
           <Dropzone accept={["text/plain", "text/markdown"]} multiple onFiles={(f) => void load(f)} />
           {error && (
             <Panel className="border-l-2 border-l-danger p-4">
-              <p role="alert" className="text-sm text-danger">{error}</p>
+              <p role="alert" className="text-sm text-danger-text">{error}</p>
             </Panel>
           )}
         </>
@@ -68,14 +69,14 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
       {left && right && (
         <>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex flex-col gap-1 font-mono text-[11px] text-muted">
+            <div className="flex flex-col gap-1 font-mono text-meta text-muted">
               <span>− {left.name}</span>
               <span>+ {right.name}</span>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <Checkbox label="Ignore letter case" checked={ignoreCase} onChange={setIgnoreCase} />
               <Button tone="primary" onClick={compare}>
-                Compare
+                {translateLabel(dict, "Compare")}
               </Button>
               <Button tone="quiet" onClick={() => { setLeft(null); setRight(null); setDiff(null); }}>
                 {dict.tool.clear}
@@ -85,21 +86,20 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
 
           {diff && (
             <>
-              <div className="flex flex-wrap gap-4 font-mono text-[11px] text-muted">
-                <span className="text-accent-text">+{diff.added} added</span>
-                <span className="text-danger">−{diff.removed} removed</span>
-                <span>{diff.unchanged} unchanged</span>
+              <div className="flex flex-wrap gap-4 font-mono text-meta text-muted">
+                <span className="text-accent-text">+{diff.added} {translateLabel(dict, "added")}</span>
+                <span className="text-danger-text">−{diff.removed} {translateLabel(dict, "removed")}</span>
+                <span>{diff.unchanged} {translateLabel(dict, "unchanged")}</span>
               </div>
 
-              <div className="max-h-[60vh] overflow-auto rounded-[2px] border border-rule font-mono text-xs">
+              <div className="max-h-[60vh] overflow-auto rounded-xs border border-rule font-mono text-xs">
                 {diff.lines.map((line, i) => (
                   <div
                     key={i}
                     className={cx(
                       "flex gap-3 border-b border-rule/60 px-3 py-1 last:border-b-0",
                       line.kind === "added" && "bg-progress/10",
-                      line.kind === "removed" && "bg-danger/10",
-                    )}
+                      line.kind === "removed" && "bg-danger/10",                    )}
                   >
                     <span aria-hidden="true" className="w-3 shrink-0 text-muted">
                       {line.kind === "added" ? "+" : line.kind === "removed" ? "−" : " "}
@@ -138,7 +138,7 @@ export function TextComparisonTool({ tool }: { tool: ToolMeta }) {
                     )
                   }
                 >
-                  Download diff as .txt
+                  {translateLabel(dict, "Download diff as .txt")}
                 </Button>
               </div>
             </>

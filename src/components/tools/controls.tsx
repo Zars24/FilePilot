@@ -2,16 +2,20 @@
 
 import type { ReactNode } from "react";
 import { Field } from "@/components/ui/primitives";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 
 // Small shared settings controls so the 15 V2 tools stay visually consistent
-// without repeating Tailwind recipes in every file.
+// without repeating Tailwind recipes in every file. Labels are translated by
+// their English source string, so tool files keep their readable prop values.
 
 export function Setting({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  const dict = useDict();
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-sm font-medium text-ink">{label}</span>
+      <span className="text-sm font-medium text-ink">{translateLabel(dict, label)}</span>
       {children}
-      {hint && <span className="text-xs leading-relaxed text-muted">{hint}</span>}
+      {hint && <span className="text-xs leading-relaxed text-muted">{translateLabel(dict, hint)}</span>}
     </label>
   );
 }
@@ -27,16 +31,17 @@ export function Select({
   options: { value: string; label: string }[];
   ariaLabel?: string;
 }) {
+  const dict = useDict();
   return (
     <select
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ? translateLabel(dict, ariaLabel) : undefined}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-9 rounded-[2px] border border-rule bg-surface px-2.5 py-1.5 text-sm text-ink transition-colors duration-[120ms] hover:border-ink/30 focus:border-accent-text"
+      className="min-h-11 rounded-xs border border-rule bg-surface px-2.5 py-1.5 text-sm text-ink transition-colors duration-[var(--duration-fast)] hover:border-ink/30 focus:border-accent-text sm:min-h-9"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
-          {o.label}
+          {translateLabel(dict, o.label)}
         </option>
       ))}
     </select>
@@ -60,10 +65,11 @@ export function Slider({
   suffix?: string;
   onChange: (value: number) => void;
 }) {
+  const dict = useDict();
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
       <span className="text-sm font-medium text-ink">
-        {label}: <span className="font-mono text-xs text-muted tabular-nums">{value}{suffix}</span>
+        {translateLabel(dict, label)}: <span className="font-mono text-xs text-muted tabular-nums">{value}{suffix}</span>
       </span>
       <input
         type="range"
@@ -93,9 +99,10 @@ export function NumberInput({
   onChange: (value: number) => void;
   className?: string;
 }) {
+  const dict = useDict();
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-ink">{label}</span>
+      <span className="text-sm font-medium text-ink">{translateLabel(dict, label)}</span>
       <Field
         type="number"
         min={min}
@@ -117,16 +124,18 @@ export function ColorInput({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const dict = useDict();
+  const shown = translateLabel(dict, label);
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-ink">{label}</span>
+      <span className="text-sm font-medium text-ink">{shown}</span>
       <span className="flex items-center gap-2">
         <input
           type="color"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          aria-label={label}
-          className="size-9 cursor-pointer rounded-[2px] border border-rule bg-surface"
+          aria-label={shown}
+          className="size-11 cursor-pointer rounded-xs border border-rule bg-surface sm:size-9"
         />
         <Field
           type="text"
@@ -148,15 +157,16 @@ export function Checkbox({
   checked: boolean;
   onChange: (checked: boolean) => void;
 }) {
+  const dict = useDict();
   return (
-    <label className="flex items-center gap-2 text-sm text-ink">
+    <label className="flex min-h-11 items-center gap-2 text-sm text-ink sm:min-h-0">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 rounded-[2px] border border-rule accent-[var(--accent)]"
+        className="size-4 rounded-xs border border-rule accent-[var(--accent)]"
       />
-      {label}
+      {translateLabel(dict, label)}
     </label>
   );
 }

@@ -7,10 +7,13 @@ import { LIMITS } from "@/lib/files/validate";
 import { readZip } from "@/features/doc/ooxml";
 import { readPptx } from "@/features/doc/read-pptx";
 import { blocksToPdf } from "@/features/doc/pdf-flow";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
 export function PowerPointToPdfTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [slideSize, setSlideSize] = useState(false);
 
   const process = useCallback(
@@ -25,7 +28,7 @@ export function PowerPointToPdfTool({ tool }: { tool: ToolMeta }) {
       const blocks = readPptx(parts);
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
       if (!blocks.some((b) => b.kind === "heading" || b.kind === "paragraph")) {
-        throw new Error("No text found in this presentation. Slides are probably images.");
+        throw new Error(translateLabel(dict, "No text found in this presentation. Slides are probably images."));
       }
       onProgress(file.name, 60);
 
@@ -47,7 +50,7 @@ export function PowerPointToPdfTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [slideSize],
+    [slideSize, dict],
   );
 
   return (
@@ -64,9 +67,10 @@ export function PowerPointToPdfTool({ tool }: { tool: ToolMeta }) {
             <Checkbox label="Landscape (16:9 feel)" checked={slideSize} onChange={setSlideSize} />
           </Setting>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            Each slide becomes one page: the first text frame as the title, the rest as body text,
-            then the pictures. Slide design, backgrounds, animations, charts, SmartArt and speaker
-            notes are not exported — this produces a readable outline of the deck, not a pixel copy.
+            {translateLabel(
+              dict,
+              "Each slide becomes one page: the first text frame as the title, the rest as body text, then the pictures. Slide design, backgrounds, animations, charts, SmartArt and speaker notes are not exported - this produces a readable outline of the deck, not a pixel copy.",
+            )}
           </p>
         </div>
       }

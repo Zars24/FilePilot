@@ -38,12 +38,26 @@ export function CatalogSearch({ size = "md" }: { size?: "md" | "lg" }) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={dict.search.placeholder}
+        aria-controls="tools-list"
         className={cx(
-          "border-ink/15 bg-surface shadow-[0_1px_2px_rgba(21,22,15,0.05)]",
+          "border-ink/15 bg-surface shadow-raised",
           "focus:border-accent-text focus:shadow-[0_0_0_3px_var(--accent-wash)]",
-          large ? "h-14 pl-12 pr-4 text-base" : "pl-10",
+          large ? "h-14 pl-12 pr-12 text-base" : "pl-10 pr-10",
         )}
       />
+      {query && (
+        <button
+          type="button"
+          aria-label={dict.search.clear}
+          title={dict.search.clear}
+          onClick={() => setQuery("")}
+          className="absolute right-1 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-xs text-muted transition-colors duration-[var(--duration-fast)] hover:bg-rule/40 hover:text-ink sm:size-8"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M4 4l8 8m0-8l-8 8" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }

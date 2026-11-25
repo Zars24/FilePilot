@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { detectLanguage, minifyByLanguage, type MinifyLanguage } from "@/features/data/minify";
 import { Button } from "@/components/ui/primitives";
 import {
@@ -76,9 +77,9 @@ export function MinifierTool({ tool }: { tool: ToolMeta }) {
         <Button
           tone="quiet"
           onClick={() => setLanguage(detectLanguage(text))}
-          title="Guess the language from the content"
+          title={translateLabel(dict, "Guess the language from the content")}
         >
-          Detect
+          {translateLabel(dict, "Detect")}
         </Button>
         <LoadTextButton onText={setText} />
       </div>
@@ -114,8 +115,10 @@ export function MinifierTool({ tool }: { tool: ToolMeta }) {
       />
 
       <p className="text-xs text-muted">
-        Safe mode: comments and redundant whitespace go, but names, semicolons and line breaks that
-        JavaScript relies on are kept. Script and style content is never touched in HTML mode.
+        {translateLabel(
+          dict,
+          "Safe mode: comments and redundant whitespace go, but names, semicolons and line breaks that JavaScript relies on are kept. Script and style content is never touched in HTML mode.",
+        )}
       </p>
     </TextWorkbench>
   );

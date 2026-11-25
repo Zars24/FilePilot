@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { buildQuery, decodeUrl, encodeUrl, parseQuery } from "@/features/data/codec";
 import { Button } from "@/components/ui/primitives";
 import { Checkbox } from "@/components/tools/controls";
@@ -69,16 +70,16 @@ export function UrlEncoderTool({ tool }: { tool: ToolMeta }) {
 
       {query && query.rows.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h2 className="font-mono text-[11px] text-muted">Query parameters</h2>
-          <div className="overflow-hidden rounded-[2px] border border-rule">
+          <h2 className="font-mono text-meta text-muted">{translateLabel(dict, "Query parameters")}</h2>
+          <div className="overflow-hidden rounded-xs border border-rule">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
-                  <th className="border-b border-rule bg-canvas px-3 py-1.5 text-left font-mono text-[11px] text-muted">
-                    Key
+                  <th className="border-b border-rule bg-canvas px-3 py-1.5 text-left font-mono text-meta text-muted">
+                    {translateLabel(dict, "Key")}
                   </th>
-                  <th className="border-b border-rule bg-canvas px-3 py-1.5 text-left font-mono text-[11px] text-muted">
-                    Value
+                  <th className="border-b border-rule bg-canvas px-3 py-1.5 text-left font-mono text-meta text-muted">
+                    {translateLabel(dict, "Value")}
                   </th>
                 </tr>
               </thead>
@@ -99,7 +100,10 @@ export function UrlEncoderTool({ tool }: { tool: ToolMeta }) {
       )}
 
       <p className="text-xs text-muted">
-        This is percent-encoding on UTF-8 bytes, the same rule browsers use for URLs.
+        {translateLabel(
+          dict,
+          "This is percent-encoding on UTF-8 bytes, the same rule browsers use for URLs.",
+        )}
       </p>
     </TextWorkbench>
   );

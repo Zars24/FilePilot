@@ -15,7 +15,7 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 export function Panel({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cx("rounded-[2px] border border-rule bg-surface", className)}
+      className={cx("rounded-xs border border-rule bg-surface", className)}
       {...rest}
     />
   );
@@ -27,8 +27,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ tone = "secondary", className, type = "button", ...rest }: ButtonProps) {
   const base =
-    "inline-flex min-h-9 items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-medium " +
-    "transition-[background-color,border-color,color,filter] duration-[120ms] ease-[var(--ease-out)] " +
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border px-3 py-2 text-sm font-medium sm:min-h-9 " +
+    "transition-[background-color,border-color,color,filter] duration-[var(--duration-fast)] ease-[var(--ease-out)] " +
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text " +
     "disabled:cursor-not-allowed disabled:opacity-50";
   const tones = {
@@ -47,8 +47,8 @@ export function Field({ className, ...rest }: InputHTMLAttributes<HTMLInputEleme
   return (
     <input
       className={cx(
-        "min-h-9 w-full rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink",
-        "placeholder:text-muted transition-[border-color,box-shadow] duration-[120ms]",
+        "min-h-11 w-full rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink sm:min-h-9",
+        "placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--duration-fast)]",
         "hover:border-ink/30 focus:border-accent-text focus:shadow-[0_0_0_3px_var(--accent-wash)]",
         className,
       )}
@@ -74,8 +74,8 @@ export function Badge({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5",
-        "font-mono text-[11px] leading-none tracking-wide",
+        "inline-flex items-center gap-1 rounded-xs border px-1.5 py-0.5",
+        "font-mono text-meta leading-none tracking-wide",
         tones[tone],
         className,
       )}
@@ -86,6 +86,6 @@ export function Badge({
 }
 
 export function StatusDot({ tone = "muted" }: { tone?: "muted" | "progress" }) {
-  const color = tone === "progress" ? "bg-progress" : "bg-muted";
+  const color = tone === "progress" ? "bg-progress-strong" : "bg-muted";
   return <span aria-hidden="true" className={cx("inline-block size-1.5 rounded-full", color)} />;
 }

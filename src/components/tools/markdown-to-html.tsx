@@ -6,10 +6,13 @@ import { Setting, baseName } from "@/components/tools/controls";
 import { Field } from "@/components/ui/primitives";
 import { LIMITS } from "@/lib/files/validate";
 import { markdownToHtml } from "@/features/doc/markdown";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
 export function MarkdownToHtmlTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [title, setTitle] = useState("");
 
   const process = useCallback(
@@ -21,7 +24,7 @@ export function MarkdownToHtmlTool({ tool }: { tool: ToolMeta }) {
       const file = files[0];
       onProgress(file.name, 30);
       const source = await file.text();
-      if (!source.trim()) throw new Error("This Markdown file is empty.");
+      if (!source.trim()) throw new Error(translateLabel(dict, "This Markdown file is empty."));
       if (signal.aborted) throw new DOMException("Aborted", "AbortError");
 
       const pageTitle = title.trim() || baseName(file.name);
@@ -35,7 +38,7 @@ export function MarkdownToHtmlTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [title],
+    [title, dict],
   );
 
   return (
@@ -58,9 +61,10 @@ export function MarkdownToHtmlTool({ tool }: { tool: ToolMeta }) {
             />
           </Setting>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            The result is one self-contained .html file with its own styles and no external
-            assets — open it in any browser, or host it anywhere. Raw HTML in the source is escaped,
-            not executed.
+            {translateLabel(
+              dict,
+              "The result is one self-contained .html file with its own styles and no external assets - open it in any browser, or host it anywhere. Raw HTML in the source is escaped, not executed.",
+            )}
           </p>
         </div>
       }

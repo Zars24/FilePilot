@@ -8,6 +8,7 @@ import { downloadBlob } from "@/components/files/result-panel";
 import { LIMITS } from "@/lib/files/validate";
 import { detectDelimiter, parseCsv, toCsv, type CsvDialect } from "@/features/doc/csv";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 
 const DELIMITERS = [
@@ -40,7 +41,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
     const dialect = choice === "auto" ? detected : ((choice === "tab" ? "\t" : choice) as CsvDialect);
     const rows = parseCsv(text, dialect);
     if (rows.length === 0) {
-      setError("No rows found. Check the separator.");
+      setError(translateLabel(dict, "No rows found. Check the separator."));
       return null;
     }
     return {
@@ -50,13 +51,13 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
       dialect: dialect === "\t" ? "Tab" : dialect === ";" ? "Semicolon" : "Comma",
       bytes: text.length,
     };
-  }, []);
+  }, [dict]);
 
   const load = useCallback(async (files: File[]) => {
     const file = files[0];
     if (!file) return;
     if (file.size > LIMITS.textBytes) {
-      setError(`${file.name} is larger than the ${Math.round(LIMITS.textBytes / 1024 / 1024)} MB limit.`);
+      setError(dict.tool.tooLarge(file.name, Math.round(LIMITS.textBytes / 1024 / 1024)));
       return;
     }
     try {
@@ -69,7 +70,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
     } catch (err) {
       setError(err instanceof Error ? err.message : dict.states.error);
     }
-  }, [read, dict.states.error]);
+  }, [read, dict]);
 
   const width = data ? Math.max(...data.rows.map((r) => r.length)) : 0;
   const visible = data ? (showAll ? data.rows : data.rows.slice(0, PREVIEW_ROWS)) : [];
@@ -81,7 +82,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
           <Dropzone accept={["text/csv", "text/plain"]} multiple={false} onFiles={(f) => void load(f)} />
           {error && (
             <Panel className="border-l-2 border-l-danger p-4">
-              <p role="alert" className="text-sm text-danger">{error}</p>
+              <p role="alert" className="text-sm text-danger-text">{error}</p>
             </Panel>
           )}
         </>
@@ -92,8 +93,9 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium text-ink">{data.name}.csv</p>
-              <p className="font-mono text-[11px] text-muted">
-                {data.rows.length} rows · {width} columns · {data.dialect}
+              <p className="font-mono text-meta text-muted">
+                {data.rows.length} {translateLabel(dict, "rows")} · {width} {translateLabel(dict, "columns")} ·{" "}
+                {translateLabel(dict, data.dialect)}
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">
@@ -115,7 +117,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
                   downloadBlob(new Blob([toCsv(data.rows)], { type: "text/csv;charset=utf-8" }), `${data.name}-clean.csv`)
                 }
               >
-                Download cleaned CSV
+                {translateLabel(dict, "Download cleaned CSV")}
               </Button>
               <Button tone="quiet" onClick={() => setData(null)}>
                 {dict.tool.clear}
@@ -123,17 +125,17 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
             </div>
           </div>
 
-          <div className="max-h-[70vh] overflow-auto rounded-[2px] border border-rule">
+          <div className="max-h-[70vh] overflow-auto rounded-xs border border-rule">
             <table className="w-full border-collapse text-sm">
               <thead className="sticky top-0 bg-canvas">
                 <tr>
-                  <th className="border-b border-r border-rule px-2 py-1.5 text-right font-mono text-[11px] text-muted">
+                  <th className="border-b border-r border-rule px-2 py-1.5 text-right font-mono text-meta text-muted">
                     #
                   </th>
                   {Array.from({ length: width }, (_, i) => (
                     <th
                       key={i}
-                      className="border-b border-r border-rule px-2 py-1.5 text-left font-mono text-[11px] text-muted last:border-r-0"
+                      className="border-b border-r border-rule px-2 py-1.5 text-left font-mono text-meta text-muted last:border-r-0"
                     >
                       {columnName(i)}
                     </th>
@@ -143,7 +145,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
               <tbody>
                 {visible.map((row, r) => (
                   <tr key={r} className="odd:bg-canvas even:bg-surface">
-                    <td className="border-b border-r border-rule px-2 py-1 text-right font-mono text-[11px] text-muted tabular-nums">
+                    <td className="border-b border-r border-rule px-2 py-1 text-right font-mono text-meta text-muted tabular-nums">
                       {r + 1}
                     </td>
                     {Array.from({ length: width }, (_, c) => (
@@ -164,7 +166,7 @@ export function CsvViewerTool({ tool }: { tool: ToolMeta }) {
           {data.rows.length > PREVIEW_ROWS && !showAll && (
             <div>
               <Button tone="quiet" onClick={() => setShowAll(true)}>
-                Show all {data.rows.length} rows
+                {translateLabel(dict, "Show all")} {data.rows.length} {translateLabel(dict, "rows")}
               </Button>
             </div>
           )}

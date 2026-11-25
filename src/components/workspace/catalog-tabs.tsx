@@ -5,7 +5,9 @@ import { useDict } from "@/components/providers/preferences";
 import { useWorkspace } from "@/components/workspace/workspace-provider";
 import type { ToolCategory } from "@/features/registry";
 
-const ORDER: (ToolCategory | "all")[] = ["all", "text", "developer", "everyday", "pdf", "image", "document"];
+// PDF first: it is FilePilot's main use case, then the other categories by how
+// often people reach for them.
+const ORDER: (ToolCategory | "all")[] = ["all", "pdf", "image", "document", "text", "developer", "everyday"];
 
 // Segmented filter. Scrolls sideways instead of wrapping on narrow screens, so
 // the row stays one line and the catalog header keeps its shape.
@@ -28,9 +30,10 @@ export function CatalogTabs({ counts }: { counts: Record<ToolCategory | "all", n
               key={value}
               type="button"
               aria-pressed={active}
+              aria-controls="tools-list"
               onClick={() => setCategory(value)}
               className={cx(
-                "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2.5 py-1.5 text-[13px] transition-colors duration-[120ms]",
+                "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xs border px-2.5 py-1.5 text-[13px] transition-colors duration-[var(--duration-fast)] sm:min-h-8",
                 active
                   ? "border-ink bg-ink text-canvas"
                   : "border-rule bg-surface text-muted hover:border-ink/40 hover:text-ink",
@@ -39,7 +42,7 @@ export function CatalogTabs({ counts }: { counts: Record<ToolCategory | "all", n
               {label}
               <span
                 className={cx(
-                  "font-mono text-[11px] tabular-nums",
+                  "font-mono text-meta tabular-nums",
                   active ? "text-canvas/70" : "text-muted",
                 )}
               >

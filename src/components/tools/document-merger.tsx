@@ -10,6 +10,8 @@ import { readDocx } from "@/features/doc/read-docx";
 import { blocksToPdf } from "@/features/doc/pdf-flow";
 import { extractPDFText } from "@/features/pdf/extract";
 import { mergePDFs } from "@/features/pdf/write";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { DocBlock } from "@/features/doc/model";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
@@ -17,6 +19,7 @@ import type { ToolResult } from "@/components/files/use-tool";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 export function DocumentMergerTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [title, setTitle] = useState("");
   const [pageBreak, setPageBreak] = useState(true);
 
@@ -61,7 +64,7 @@ export function DocumentMergerTool({ tool }: { tool: ToolMeta }) {
             .map((p) => p.text.trim())
             .filter(Boolean)
             .join("\n\n");
-          if (!text) throw new Error(`${file.name} has no selectable text, so it cannot be merged.`);
+          if (!text) throw new Error(translateLabel(dict, "{file} has no selectable text, so it cannot be merged.").replace("{file}", file.name));
           for (const chunk of text.split(/\n{2,}/)) {
             blocks.push({ kind: "paragraph", text: chunk, runs: [{ text: chunk }] });
           }
@@ -86,7 +89,7 @@ export function DocumentMergerTool({ tool }: { tool: ToolMeta }) {
         },
       ];
     },
-    [title, pageBreak],
+    [title, pageBreak, dict],
   );
 
   return (
@@ -115,11 +118,10 @@ export function DocumentMergerTool({ tool }: { tool: ToolMeta }) {
             </div>
           </div>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            All-PDF input is merged losslessly with pages copied as they are. Once a DOCX is in the
-            mix the result is a new PDF rebuilt from text, tables and inline images: Word layout,
-            text boxes, floating shapes, colours and PDF graphics are not carried over. PDF input
-            contributes its selectable text only — a scanned PDF is rejected. Files keep the order
-            shown above.
+            {translateLabel(
+              dict,
+              "All-PDF input is merged losslessly with pages copied as they are. Once a DOCX is in the mix the result is a new PDF rebuilt from text, tables and inline images: Word layout, text boxes, floating shapes, colours and PDF graphics are not carried over. PDF input contributes its selectable text only - a scanned PDF is rejected. Files keep the order shown above.",
+            )}
           </p>
         </div>
       }

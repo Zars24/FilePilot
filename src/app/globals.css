@@ -14,10 +14,17 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-progress: var(--progress);
+  --color-progress-strong: var(--progress-strong);
   --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
+  --radius-xs: var(--radius);
+  --radius-card: var(--radius-soft);
+  --shadow-raised: var(--shadow-raised);
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1rem;
 }
 
 @layer base {
@@ -34,7 +41,7 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--accent);
+    background: var(--ink);
     color: var(--canvas);
   }
   :focus-visible {
@@ -78,6 +85,58 @@
     transform var(--duration-base) var(--ease-out);
 }
 
+/* Hero words: one-shot CSS entrance so the first screen feels composed without
+   shipping an animation library. The full sentence is exposed via aria-label on
+   the heading, so splitting it into spans stays transparent to assistive tech. */
+.hero-word {
+  display: inline-block;
+  animation: word-in 480ms var(--ease-out) both;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile menu entrance: short, one-shot, no layout shift. */
+.menu-in {
+  animation: menu-in 180ms var(--ease-out) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lenis drives smooth scrolling on the native scroll position, so the CSS
+   `scroll-behavior` shortcut is gone: it would fight the same jumps. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+/* While a wheel scroll is animating, let the page keep the wheel instead of an
+   embedded preview swallowing it. */
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* Page transitions (React <ViewTransition>). The header stays anchored so the
    user reads the content as moving, not the viewport. Directional classes come
    from `transitionTypes` on the tool links (Next.js view-transitions guide). */
@@ -96,28 +155,28 @@
 }
 
 ::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
+  --slide-offset: -28px;
   animation:
-    150ms ease-in both fade reverse,
-    400ms ease-in-out both slide reverse;
+    120ms ease-in both fade reverse,
+    240ms ease-in-out both slide reverse;
 }
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
+  --slide-offset: 28px;
   animation:
-    210ms ease-out 150ms both fade,
-    400ms ease-in-out both slide;
+    160ms ease-out 120ms both fade,
+    260ms ease-in-out both slide;
 }
 ::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
+  --slide-offset: 28px;
   animation:
-    150ms ease-in both fade reverse,
-    400ms ease-in-out both slide reverse;
+    120ms ease-in both fade reverse,
+    240ms ease-in-out both slide reverse;
 }
 ::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
+  --slide-offset: -28px;
   animation:
-    210ms ease-out 150ms both fade,
-    400ms ease-in-out both slide;
+    160ms ease-out 120ms both fade,
+    260ms ease-in-out both slide;
 }
 
 @keyframes slide {
@@ -138,6 +197,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .menu-in {
+    animation: none;
+  }
   [data-reveal="pending"] {
     opacity: 1;
     transform: none;

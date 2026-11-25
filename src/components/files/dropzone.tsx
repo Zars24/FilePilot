@@ -1,19 +1,10 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
 import { cx } from "@/components/ui/primitives";
+import { useDict } from "@/components/providers/preferences";
+import { mimeLabel } from "@/lib/files/mime";
 import { matchesType } from "@/lib/files/validate";
-
-// Uses COPY constants (i18n tool.run/clear etc. available but these are
-// generic labels that don't fit the existing dict.tool.* slots).
-
-// Copy pending central i18n keys (reported, not added here): dropzone.empty,
-// dropzone.hint, dropzone.badType. Uses dict.states.* where it fits.
-const COPY = {
-  empty: "Drop files here",
-  hint: "or click to browse",
-  badType: "Unsupported file type",
-} as const;
 
 type DropzoneProps = {
   accept: string[];
@@ -24,14 +15,16 @@ type DropzoneProps = {
 // Dropzone keeps its own accept check only for the inline error; parsing rules
 // live in validateSelection so both stay in sync.
 export function Dropzone({ accept, multiple, onFiles }: DropzoneProps) {
+  const dict = useDict();
   const inputRef = useRef<HTMLInputElement>(null);
+  const errorId = useId();
   const [dragOver, setDragOver] = useState(false);
   const [typeError, setTypeError] = useState<string | null>(null);
 
   const pick = (list: FileList) => {
     const accepted = Array.from(list).filter((f) => matchesType(f, accept));
     if (accepted.length === 0) {
-      setTypeError(`${COPY.badType}. ${accept.join(" / ")}`);
+      setTypeError(`${dict.tool.dropBadType}. ${accept.map(mimeLabel).join(" / ")}`);
       return;
     }
     setTypeError(null);
@@ -72,14 +65,14 @@ export function Dropzone({ accept, multiple, onFiles }: DropzoneProps) {
       <div
         role="button"
         tabIndex={0}
-        aria-describedby={typeError ? "dropzone-error" : undefined}
+        aria-describedby={typeError ? errorId : undefined}
         onClick={() => inputRef.current?.click()}
         onKeyDown={onKey}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
         className={cx(
-          "relative flex min-h-[168px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[2px] border border-dashed p-6 text-center sm:min-h-[190px] sm:p-8",
+          "relative flex min-h-[168px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-card border border-dashed p-6 text-center sm:min-h-[190px] sm:p-8",
           "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]",
           dragOver
             ? "border-accent bg-accent/5 ring-1 ring-inset ring-accent"
@@ -116,9 +109,9 @@ export function Dropzone({ accept, multiple, onFiles }: DropzoneProps) {
           <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
         </svg>
 
-        <p className="text-sm font-medium text-ink">{COPY.empty}</p>
-        <p className="max-w-[42ch] break-words font-mono text-[11px] leading-relaxed text-muted">
-          {accept.join(" / ")} · {COPY.hint}
+        <p className="text-sm font-medium text-ink">{dict.tool.dropEmpty}</p>
+        <p className="max-w-[42ch] break-words font-mono text-meta leading-relaxed text-muted">
+          {accept.map(mimeLabel).join(" / ")} · {dict.tool.dropHint}
         </p>
 
         <input
@@ -134,7 +127,7 @@ export function Dropzone({ accept, multiple, onFiles }: DropzoneProps) {
       </div>
 
       {typeError && (
-        <p id="dropzone-error" role="alert" className="text-sm text-danger">
+        <p id={errorId} role="alert" className="text-sm text-danger-text">
           {typeError}
         </p>
       )}

@@ -15,7 +15,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="inline-flex size-8 items-center justify-center rounded-[2px] border border-rule bg-surface text-ink transition-colors duration-[120ms] hover:border-ink/40 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+      className="inline-flex size-11 items-center justify-center rounded-xs border border-rule bg-surface text-ink transition-colors duration-[var(--duration-fast)] hover:border-ink/40 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:size-8"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
         {isDark ? (

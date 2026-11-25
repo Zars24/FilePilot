@@ -6,6 +6,7 @@ import { LIMITS } from "@/lib/files/validate";
 import { getPageCount, renderPageToBlob } from "@/features/pdf/render";
 import { createZip } from "@/features/archive/zip";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -78,7 +79,7 @@ export function PDFToImagesTool({ tool }: { tool: ToolMeta }) {
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as "image/png" | "image/jpeg")}
-                className="rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                className="min-h-11 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink sm:min-h-9"
               >
                 <option value="image/png">PNG</option>
                 <option value="image/jpeg">JPG</option>
@@ -99,11 +100,11 @@ export function PDFToImagesTool({ tool }: { tool: ToolMeta }) {
               </label>
             )}
             <label className="flex flex-col gap-1.5">
-              <span className="text-sm font-medium text-ink">Scale</span>
+              <span className="text-sm font-medium text-ink">{translateLabel(dict, "Scale")}</span>
               <select
                 value={scale}
                 onChange={(e) => setScale(Number(e.target.value))}
-                className="rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                className="min-h-11 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink sm:min-h-9"
               >
                 <option value={0.5}>0.5× (72 DPI)</option>
                 <option value={1}>1× (144 DPI)</option>

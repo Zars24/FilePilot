@@ -14,8 +14,16 @@ export type FileLike = { name: string; size: number; type: string };
 
 export type FileErrorCode = "too-many" | "too-large" | "bad-type";
 
-export type FileError = { code: FileErrorCode; name?: string; message: string };
-
+export type FileError = {
+  code: FileErrorCode;
+  name?: string;
+  message: string;
+  /** Raw values so the UI can render the message in the active language. */
+  count?: number;
+  max?: number;
+  mb?: number;
+  badType?: string;
+};
 export type ValidationResult = { ok: true } | { ok: false; errors: FileError[] };
 
 // MIME detection is unreliable: Safari reports `.csv` as `application/vnd.ms-excel`
@@ -62,6 +70,8 @@ export function validateSelection(
     errors.push({
       code: "too-many",
       message: `Too many files: ${files.length}. Maximum is ${maxFiles}.`,
+      count: files.length,
+      max: maxFiles,
     });
   }
 
@@ -71,6 +81,7 @@ export function validateSelection(
         code: "too-large",
         name: file.name,
         message: `${file.name} is larger than the ${opts.maxBytes} byte limit.`,
+        mb: Math.round(opts.maxBytes / 1024 / 1024),
       });
     }
     if (!matchesType(file, opts.accepts)) {
@@ -78,6 +89,7 @@ export function validateSelection(
         code: "bad-type",
         name: file.name,
         message: `${file.name} has unsupported type ${file.type || "unknown"}.`,
+        badType: file.type || "unknown",
       });
     }
   }

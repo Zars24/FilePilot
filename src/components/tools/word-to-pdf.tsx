@@ -7,6 +7,8 @@ import { LIMITS } from "@/lib/files/validate";
 import { readDocx } from "@/features/doc/read-docx";
 import { readZip } from "@/features/doc/ooxml";
 import { blocksToPdf, isWinAnsiSafe } from "@/features/doc/pdf-flow";
+import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import type { ToolMeta } from "@/features/registry";
 import type { ToolResult } from "@/components/files/use-tool";
 
@@ -23,6 +25,7 @@ const SIZES = [
 ];
 
 export function WordToPdfTool({ tool }: { tool: ToolMeta }) {
+  const dict = useDict();
   const [family, setFamily] = useState("times");
   const [size, setSize] = useState("12");
   const [numbers, setNumbers] = useState(true);
@@ -88,10 +91,10 @@ export function WordToPdfTool({ tool }: { tool: ToolMeta }) {
             </div>
           </div>
           <p className="max-w-[60ch] text-xs leading-relaxed text-muted">
-            Text, headings, lists, tables and images are laid out in a readable flow. Page breaks,
-            text boxes, floating shapes and column layouts are not reproduced — the content is kept,
-            the exact original layout is not. Fonts are PDF standard fonts, so characters outside
-            Latin-1 become “?”. This is not a Word rendering engine.
+            {translateLabel(
+              dict,
+              "Text, headings, lists, tables and images are laid out in a readable flow. Page breaks, text boxes, floating shapes and column layouts are not reproduced - the content is kept, the exact original layout is not. Fonts are PDF standard fonts, so characters outside Latin-1 become \"?\". This is not a Word rendering engine.",
+            )}
           </p>
         </div>
       }

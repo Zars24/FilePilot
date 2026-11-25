@@ -32,7 +32,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
     setError(null);
     const tooBig = files.find((f) => f.size > LIMITS.imageBytes);
     if (tooBig) {
-      setError(`${tooBig.name} is larger than the ${Math.round(LIMITS.imageBytes / 1024 / 1024)} MB limit.`);
+      setError(dict.tool.tooLarge(tooBig.name, Math.round(LIMITS.imageBytes / 1024 / 1024)));
       return;
     }
     try {
@@ -51,7 +51,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
     } catch (err) {
       setError(err instanceof Error ? err.message : dict.states.error);
     }
-  }, [dict.states.error]);
+  }, [dict]);
 
   const copy = async (key: string, value: string) => {
     try {
@@ -71,7 +71,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
 
       {error && (
         <Panel className="border-l-2 border-l-danger p-4">
-          <p role="alert" className="text-sm text-danger">{error}</p>
+          <p role="alert" className="text-sm text-danger-text">{error}</p>
         </Panel>
       )}
 
@@ -83,7 +83,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
                 type="checkbox"
                 checked={withPrefix}
                 onChange={(e) => setWithPrefix(e.target.checked)}
-                className="size-4 rounded-[2px] border border-rule accent-[var(--accent)]"
+                className="size-4 rounded-xs border border-rule accent-[var(--accent)]"
               />
               {dict.v2.includePrefix}
             </label>
@@ -100,7 +100,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
                   <Panel className="flex flex-col gap-2 p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="truncate text-sm text-ink" title={item.name}>{item.name}</span>
-                      <span className="font-mono text-[11px] text-muted">
+                      <span className="font-mono text-meta text-muted">
                         {formatBytes(item.bytes)} → {formatBytes(Math.round(item.raw.length * 0.75))} base64
                       </span>
                     </div>
@@ -109,7 +109,7 @@ export function ImageToBase64Tool({ tool }: { tool: ToolMeta }) {
                       value={value}
                       rows={3}
                       aria-label={`${dict.v2.base64For} ${item.name}`}
-                      className="w-full resize-y rounded-[2px] border border-rule bg-canvas px-2 py-1.5 font-mono text-[11px] text-muted"
+                      className="w-full resize-y rounded-xs border border-rule bg-canvas px-2 py-1.5 font-mono text-meta text-muted"
                     />
                     <div className="flex flex-wrap gap-2">
                       <Button tone="secondary" onClick={() => copy(item.name, value)}>

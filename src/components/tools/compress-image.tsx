@@ -80,7 +80,7 @@ export function CompressImageTool({ tool }: { tool: ToolMeta }) {
                 value={maxWidth || ""}
                 onChange={(e) => setMaxWidth(Number(e.target.value) || 0)}
                 placeholder="0 = no limit"
-                className="w-24 rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                className="w-24 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink"
               />
             </label>
             <label className="flex flex-col gap-1.5">
@@ -91,7 +91,7 @@ export function CompressImageTool({ tool }: { tool: ToolMeta }) {
                 value={maxHeight || ""}
                 onChange={(e) => setMaxHeight(Number(e.target.value) || 0)}
                 placeholder="0 = no limit"
-                className="w-24 rounded-[2px] border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                className="w-24 rounded-xs border border-rule bg-surface px-3 py-2 text-sm text-ink"
               />
             </label>
           </div>

@@ -6,7 +6,7 @@ import { useDict } from "@/components/providers/preferences";
 import type { ToolCategory } from "@/features/registry";
 
 // Catalog order, mirrored so the footer index matches the page above it.
-const CATEGORIES: ToolCategory[] = ["text", "developer", "everyday", "pdf", "image", "document"];
+const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "text", "developer", "everyday"];
 
 export function Footer() {
   const dict = useDict();
@@ -31,12 +31,12 @@ export function Footer() {
         </div>
 
         <nav aria-label={dict.nav.categories} className="flex flex-col gap-3">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          <h2 className="font-mono text-meta uppercase tracking-[0.14em] text-muted">
             {dict.nav.categories}
           </h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
             <li className="col-span-2">
-              <Link href="/#tools" className="w-fit rounded-[2px] text-ink transition-colors duration-[120ms] hover:text-accent-text">
+              <Link href="/#tools" className="w-fit rounded-xs text-ink transition-colors duration-[var(--duration-fast)] hover:text-accent-text">
                 {dict.nav.all}
               </Link>
             </li>
@@ -44,7 +44,7 @@ export function Footer() {
               <li key={cat}>
                 <Link
                   href={`/#${cat}`}
-                  className="w-fit rounded-[2px] text-muted transition-colors duration-[120ms] hover:text-ink"
+                  className="w-fit rounded-xs text-muted transition-colors duration-[var(--duration-fast)] hover:text-ink"
                 >
                   {dict.catalog[cat]}
                 </Link>

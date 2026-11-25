@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDict } from "@/components/providers/preferences";
+import { translateLabel } from "@/lib/i18n/label";
 import { formatJson, type JsonIndent } from "@/features/data/json";
 import { Checkbox, Select } from "@/components/tools/controls";
 import { Button } from "@/components/ui/primitives";
@@ -39,7 +40,7 @@ export function JsonFormatterTool({ tool }: { tool: ToolMeta }) {
     <TextWorkbench label={label.title}>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Indent</span>
+          <span className="text-sm font-medium text-ink">{translateLabel(dict, "Indent")}</span>
           <Select
             value={String(indent)}
             onChange={(value) => setIndent(value === "tab" || value === "minify" ? value : (Number(value) as 2 | 4))}

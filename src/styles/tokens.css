@@ -14,15 +14,19 @@
   --accent: #b98a3e; /* Brass — fills/markers only on light */
   --accent-text: #7a5620; /* Brass darkened for AA text on bone */
   --progress: #2547d0; /* Cobalt */
+  --progress-strong: #2547d0; /* Same on light; dark overrides it. */
   --danger: #b4432b; /* Rust */
+  --danger-text: #b4432b; /* Passes AA on light surfaces. */
 
   --muted: #5f5f58; /* 6.1:1 on Paper, 5.65:1 on Bone — AA for body text */
 
   /* Soft brass halo for focus rings on fields. Never used as a text colour. */
   --accent-wash: rgba(185, 138, 62, 0.18);
 
-  --radius: 2px;
+  --radius: 6px; /* Softly rounded; still reads as a ruled page, not a card stack. */
+  --radius-soft: 10px; /* Large surfaces only: dropzones, previews, results. */
   --hairline: 1px;
+  --shadow-raised: 0 1px 2px rgba(21, 22, 15, 0.05);
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 120ms;
@@ -36,8 +40,12 @@
   --rule: #2a2c22;
   --accent-text: #b98a3e; /* brass itself is AA on Pit */
   --muted: #96948c; /* 5.95:1 on Card, 6.37:1 on Pit — AA for body text */
-  /* accent, progress, danger stay identical in both themes */
+  /* accent stays identical in both themes; state colours need a lighter
+     variant so text and progress marks keep AA / 3:1 on the dark surface. */
+  --danger-text: #e08a72; /* 6.8:1 on Card */
+  --progress-strong: #7d95ff; /* 5.6:1 on Card */
   --accent-wash: rgba(185, 138, 62, 0.22);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

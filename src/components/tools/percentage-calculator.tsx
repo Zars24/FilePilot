@@ -66,7 +66,7 @@ export function PercentageCalculatorTool({ tool }: { tool: ToolMeta }) {
       </div>
 
       <Panel className="flex flex-col gap-1 p-4">
-        <span className="font-mono text-[11px] text-muted">{copy.result}</span>
+        <span className="font-mono text-meta text-muted">{copy.result}</span>
         <span className="break-all font-mono text-2xl text-ink tabular-nums">
           {outcome && Number.isFinite(outcome.value)
             ? `${formatNumber(outcome.value, 4)}${outcome.suffix}`
