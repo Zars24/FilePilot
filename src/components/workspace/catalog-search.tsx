@@ -37,11 +37,19 @@ export function CatalogSearch({ size = "md" }: { size?: "md" | "lg" }) {
         autoComplete="off"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          // Hash jump reaches the catalog even while it is still reveal-hidden.
+          window.location.hash = "tools";
+        }}
         placeholder={dict.search.placeholder}
         aria-controls="tools-list"
         className={cx(
           "border-ink/15 bg-surface shadow-raised",
           "focus:border-accent-text focus:shadow-[0_0_0_3px_var(--accent-wash)]",
+          // One clear affordance only: the custom button below.
+          "[&::-webkit-search-cancel-button]:hidden",
           large ? "h-14 pl-12 pr-12 text-base" : "pl-10 pr-10",
         )}
       />

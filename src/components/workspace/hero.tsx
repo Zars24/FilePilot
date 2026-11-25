@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import { CatalogSearch } from "@/components/workspace/catalog-search";
 import { useDict } from "@/components/providers/preferences";
+import { useWorkspace } from "@/components/workspace/workspace-provider";
+import { searchTools, type SearchDoc } from "@/features/search";
 import { tools, type ToolCategory } from "@/features/registry";
 
 // Same order as the catalog groups, so this rail is a real index of the page.
@@ -13,7 +16,31 @@ const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "text", "develop
 // PDF tools. No card, no ornament — the type does the work.
 export function Hero() {
   const dict = useDict();
+  const { query, category } = useWorkspace();
   const words = dict.app.tagline.split(" ");
+
+  // Live match count next to the field: the catalog itself sits far below the
+  // fold, so without this the field looks inert while typing.
+  const docs = useMemo<SearchDoc[]>(
+    () =>
+      tools.map((tool) => ({
+        slug: tool.slug,
+        category: tool.category,
+        title: dict.tools[tool.slug].title,
+        summary: dict.tools[tool.slug].summary,
+      })),
+    [dict],
+  );
+  const bySlug = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), []);
+  const searching = query.trim().length > 0;
+  // Same filter chain as the catalog, so the count here always matches the list.
+  const matches = useMemo(
+    () =>
+      searchTools(query, docs)
+        .map((doc) => bySlug.get(doc.slug))
+        .filter((tool) => tool && (category === "all" || tool.category === category)).length,
+    [query, docs, category, bySlug],
+  );
 
   return (
     <section className="relative pt-12 sm:pt-16">
@@ -49,9 +76,18 @@ export function Hero() {
             <span aria-hidden="true" className="hidden text-rule sm:inline">
               /
             </span>
-            <span>
-              {tools.length} {dict.catalog.count}
-            </span>
+            {searching ? (
+              <a
+                href="#tools"
+                className="underline decoration-rule underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:text-ink hover:decoration-accent"
+              >
+                {dict.catalog.results(matches, tools.length)}
+              </a>
+            ) : (
+              <span>
+                {tools.length} {dict.catalog.count}
+              </span>
+            )}
           </div>
         </div>
 
