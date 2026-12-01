@@ -23,6 +23,8 @@
 
 # generated: vendored PDF.js worker + assets (regenerate via `npm run pdfjs:assets`)
 /public/pdfjs/
+# generated: vendored onnxruntime-web WASM runtime (regenerate via `npm run ort:assets`)
+/public/ort/
 
 # production
 /build

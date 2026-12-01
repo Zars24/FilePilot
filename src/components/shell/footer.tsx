@@ -6,7 +6,7 @@ import { useDict } from "@/components/providers/preferences";
 import type { ToolCategory } from "@/features/registry";
 
 // Catalog order, mirrored so the footer index matches the page above it.
-const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "text", "developer", "everyday"];
+const CATEGORIES: ToolCategory[] = ["pdf", "image", "audio", "video", "ai", "document", "text", "developer", "everyday"];
 
 export function Footer() {
   const dict = useDict();

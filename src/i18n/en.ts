@@ -279,6 +279,70 @@ const tools: Record<ToolSlug, { title: string; summary: string }> = {
     title: "Business Card Generator",
     summary: "Design a print-sized card with your own layout and logo, then export PNG or PDF.",
   },
+  "audio-converter": {
+    title: "Audio Converter",
+    summary: "Turn MP3, WAV, FLAC, OGG or M4A files into MP3 or WAV at the bitrate you pick.",
+  },
+  "audio-trimmer": {
+    title: "Audio Trimmer",
+    summary: "Cut a clip down to the part you want and keep the original quality.",
+  },
+  "audio-metadata": {
+    title: "Audio Metadata",
+    summary: "Read and rewrite title, artist, album and genre tags without re-encoding.",
+  },
+  "audio-noise-remover": {
+    title: "Noise Remover",
+    summary: "Filter out rumble, hum and steady background hiss from a recording.",
+  },
+  "video-trimmer": {
+    title: "Video Trimmer",
+    summary: "Trim a video to the exact range you need and keep the rest intact.",
+  },
+  "video-compressor": {
+    title: "Video Compressor",
+    summary: "Shrink a video by lowering its resolution, quality or audio track.",
+  },
+  "video-to-mp3": {
+    title: "Video to MP3",
+    summary: "Pull the audio out of a video as MP3 or WAV, with an optional range.",
+  },
+  "video-to-gif": {
+    title: "Video to GIF",
+    summary: "Turn a short video range into an animated GIF you can paste anywhere.",
+  },
+  "video-fps-converter": {
+    title: "Frame Rate Converter",
+    summary: "Re-encode a video at 15–60 fps to match a player or shrink the file.",
+  },
+  "gif-maker": {
+    title: "GIF Maker",
+    summary: "Join a set of images into one animated GIF, in the order you choose.",
+  },
+  "gif-compressor": {
+    title: "GIF Compressor",
+    summary: "Cut a GIF's size with fewer colours, a smaller frame or a lower rate.",
+  },
+  "gif-to-mp4": {
+    title: "GIF to MP4",
+    summary: "Convert an animated GIF into a small, seekable MP4 or WebM video.",
+  },
+  "ai-image-upscaler": {
+    title: "AI Image Upscaler",
+    summary: "Enlarge a photo 4× with Real-ESRGAN, running locally in your browser.",
+  },
+  "ai-video-upscaler": {
+    title: "AI Video Upscaler",
+    summary: "Re-encode a video at a larger size, with a clear note on what a browser can and cannot do.",
+  },
+  "ai-background-remover": {
+    title: "AI Background Remover",
+    summary: "Cut the main subject out of a photo and save it as a transparent PNG.",
+  },
+  "ai-image-denoiser": {
+    title: "AI Image Denoiser",
+    summary: "Remove grain and sensor noise with SwinIR, locally and offline after the first run.",
+  },
 };
 
 export const en = {
@@ -300,6 +364,9 @@ export const en = {
     all: "All tools",
     pdf: "PDF",
     image: "Image",
+    audio: "Audio",
+    video: "Video",
+    ai: "AI",
     document: "Documents",
     text: "Text",
     developer: "Developer",
@@ -325,6 +392,9 @@ export const en = {
     lead: "Every tool below runs locally. Nothing is uploaded.",
     pdf: "PDF tools",
     image: "Image tools",
+    audio: "Audio tools",
+    video: "Video tools",
+    ai: "AI tools",
     document: "Document tools",
     text: "Text tools",
     developer: "Developer tools",
@@ -685,6 +755,12 @@ export const en = {
       Percentage: "Percentage",
       "Age breakdown": "Age breakdown",
       Dates: "Dates",
+      GIF: "GIF",
+      PNG: "PNG",
+      MP4: "MP4",
+      "MP4 / WebM": "MP4 / WebM",
+      "MP3 / WAV": "MP3 / WAV",
+      "MP3 / M4A / FLAC / OGG / WAV / WebM": "MP3 / M4A / FLAC / OGG / WAV / WebM",
     } as Record<string, string>,
   },
   v2: {

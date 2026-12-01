@@ -14,6 +14,9 @@ import { tools, type Tool, type ToolCategory } from "@/features/registry";
 export const CATEGORY_ORDER: ToolCategory[] = [
   "pdf",
   "image",
+  "audio",
+  "video",
+  "ai",
   "document",
   "text",
   "developer",

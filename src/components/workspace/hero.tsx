@@ -6,10 +6,10 @@ import { CatalogSearch } from "@/components/workspace/catalog-search";
 import { useDict } from "@/components/providers/preferences";
 import { useWorkspace } from "@/components/workspace/workspace-provider";
 import { searchTools, type SearchDoc } from "@/features/search";
-import { tools, type ToolCategory } from "@/features/registry";
+import { tools, type Tool, type ToolCategory } from "@/features/registry";
 
 // Same order as the catalog groups, so this rail is a real index of the page.
-const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "text", "developer", "everyday"];
+const CATEGORIES: ToolCategory[] = ["pdf", "image", "audio", "video", "ai", "document", "text", "developer", "everyday"];
 
 // Editorial hero: kicker, display headline, one-line promise, search as the
 // primary action, then a category rail that shows the workspace is broader than
@@ -31,7 +31,7 @@ export function Hero() {
       })),
     [dict],
   );
-  const bySlug = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), []);
+  const bySlug = useMemo(() => new Map<string, Tool>(tools.map((tool) => [tool.slug, tool])), []);
   const searching = query.trim().length > 0;
   // Same filter chain as the catalog, so the count here always matches the list.
   const matches = useMemo(

@@ -7,7 +7,7 @@ import type { ToolCategory } from "@/features/registry";
 
 // PDF first: it is FilePilot's main use case, then the other categories by how
 // often people reach for them.
-const ORDER: (ToolCategory | "all")[] = ["all", "pdf", "image", "document", "text", "developer", "everyday"];
+const ORDER: (ToolCategory | "all")[] = ["all", "pdf", "image", "audio", "video", "ai", "document", "text", "developer", "everyday"];
 
 // Segmented filter. Scrolls sideways instead of wrapping on narrow screens, so
 // the row stays one line and the catalog header keeps its shape.

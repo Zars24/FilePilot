@@ -7,6 +7,8 @@ export const LIMITS = {
   imageBytes: 25 * 1024 * 1024, // 25 MB
   docBytes: 50 * 1024 * 1024, // 50 MB — DOCX/XLSX/PPTX
   textBytes: 10 * 1024 * 1024, // 10 MB — CSV/Markdown/plain text
+  audioBytes: 80 * 1024 * 1024, // 80 MB
+  videoBytes: 500 * 1024 * 1024, // 500 MB
   maxFiles: 25,
 } as const;
 
@@ -42,6 +44,23 @@ const EXTENSIONS: Record<string, readonly string[]> = {
   "image/webp": ["webp"],
   "image/gif": ["gif"],
   "image/svg+xml": ["svg"],
+  "audio/mpeg": ["mp3"],
+  "audio/mp3": ["mp3"],
+  "audio/wav": ["wav"],
+  "audio/x-wav": ["wav"],
+  "audio/wave": ["wav"],
+  "audio/flac": ["flac"],
+  "audio/ogg": ["ogg", "oga", "opus"],
+  "audio/opus": ["opus", "ogg"],
+  "audio/webm": ["weba", "webm"],
+  "audio/mp4": ["m4a", "mp4", "aac"],
+  "audio/aac": ["aac", "m4a"],
+  "video/mp4": ["mp4", "m4v"],
+  "video/quicktime": ["mov"],
+  "video/webm": ["webm"],
+  "video/x-matroska": ["mkv"],
+  "video/x-msvideo": ["avi"],
+  "video/mpeg": ["mpeg", "mpg"],
 };
 
 export function matchesType(file: FileLike, accepts: readonly string[]): boolean {
